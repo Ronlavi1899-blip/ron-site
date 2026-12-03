@@ -174,6 +174,21 @@ p{text-wrap:pretty}
 .swipe svg{width:1rem;height:1rem}
 @media (min-width:1000px){.swipe{display:none}}
 .note{margin-top:1.6rem;font-size:.92rem;color:#d5dae5;max-width:44ch}
+.wall-sub{color:var(--mist);margin:-.8rem 0 1.6rem;font-size:1rem}
+.feat{background:var(--paper);color:var(--ink);border-radius:22px 22px 22px 6px;padding:1.4rem 1.3rem 1.1rem;max-width:34rem;margin-bottom:1.1rem}
+.feat blockquote p{font-size:1.08rem;line-height:1.55;font-weight:500}
+.feat blockquote p+p{margin-top:.7rem}
+.feat mark{background:linear-gradient(transparent 55%,rgba(232,184,102,.6) 55%);color:inherit;font-weight:700;font-size:1.18rem}
+.feat figcaption{margin-top:1rem;padding-top:.8rem;border-top:1px solid rgba(31,43,69,.14);font-size:.84rem;color:var(--ink-soft)}
+.wall{display:grid;gap:.9rem;max-width:34rem}
+.wall img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:#15171b}
+.more{margin-top:1.1rem}
+.more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.3rem;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;font-family:var(--display);font-weight:700;font-size:1.05rem;color:#fff}
+.more summary::-webkit-details-marker{display:none}
+.more summary svg{width:1em;height:1em;transform:rotate(-90deg);transition:transform .25s}
+.more[open] summary svg{transform:rotate(90deg)}
+.more[open] summary{margin-bottom:1.1rem}
+@media (min-width:900px){.feat{max-width:44rem}.wall{max-width:none;display:block;columns:3;column-gap:1rem}.wall picture{display:block;break-inside:avoid;margin-bottom:1rem}}
 .msgs-title{font-size:clamp(1.5rem,6.4vw,2.2rem);margin:clamp(3.5rem,10vw,5.5rem) 0 1.6rem}
 .msgs{display:grid;gap:.9rem;max-width:34rem}
 .msg{background:var(--paper);color:var(--ink);padding:1rem 1.15rem .8rem;border-radius:20px 20px 20px 5px;font-size:1.08rem;line-height:1.5;font-weight:500;width:fit-content;max-width:92%}
@@ -295,7 +310,7 @@ window.SICHA={
   // יחס הסרטון: "16/9" לרוחב, "9/16" לאורך.
   vslAspect:"16/9",
   booking:"https://meet.2-29-124-72.sslip.io/call",
-  api:"/api/lead",
+  api:"https://ron-lead-api.pages.dev/api/lead",
   preview:false,
   pixel:"2052524092097609"
 };
@@ -408,20 +423,50 @@ fbq('init',SICHA.pixel);fbq('track','PageView');
       <figure><blockquote>״וכשזה נכון זה אפילו לא מפחיד, זה מין קליק של הבנה שעוזרת לראות את המציאות בצורה שונה.״</blockquote><figcaption>מלווה, בסוף הליווי</figcaption></figure>
       <figure><blockquote>״וואו זה נגע ממש בנקודה נכונה קראתי את זה עם דמעות בעיניים.״</blockquote><figcaption>מלווה, אחרי הניתוח הכתוב הראשון</figcaption></figure>
       <figure><blockquote>״זה נתן לי לקפוץ למים עם מה שלמדתי, שאני יכול לטפל בעצמי בצורה עצמאית.״</blockquote><figcaption>לוחם משוחרר, ליווי</figcaption></figure>
-      <figure data-pending="ציטוט הסדנה ביפו"><blockquote>״הופתעתי מכמה שזה היה מדוייק ואישי... זה היה כלכך ברור והדביק גם אותי״</blockquote><figcaption>משתתף בסדנה ביפו</figcaption></figure>
+      <figure><blockquote>״הופתעתי מכמה שזה היה מדוייק ואישי... זה היה כלכך ברור והדביק גם אותי״</blockquote><figcaption>משתתף בסדנה ביפו</figcaption></figure>
     </div>
     <p class="swipe"><svg><use href="#i-left"/></svg> להחליק לעוד</p>
     <p class="note rv">אלה דיווחים של האנשים עצמם, בלי שמות. אצל כל אחד הלילה נראה אחרת, ואני לא מבטיח תוצאה.</p>
 
-    <!-- 4 ההודעות: ציטוט מילולי מתוך צילומי המסך (assets/proof 6-9), מוקלד מחדש כדי שיהיה קריא -->
-    <div data-pending="4 ההודעות">
-      <h3 class="msgs-title rv">וגם בהודעות שקיבלתי</h3>
-      <div class="msgs">
-        <p class="msg rv">ההדרכה שלך ממש עזרה לי לנתב את החלימה<small>תגובה לסטורי</small></p>
-        <p class="msg rv">מהרגע שנפתחתי לעולם הזה של החלומות והתת מודע... אני לא מפסיקה לחשוב על זה!!<small>הודעה בוואטסאפ</small></p>
-        <p class="msg rv">ויצא לי מזה חלומות מטורפים, אחד מהם שממש עזר לי להבין<small>הודעה בוואטסאפ</small></p>
-        <p class="msg rv">זה ממש יפה לראות כמה אתה קשוב ואנושי. אין עליך<small>אחרי מפגש בזום</small></p>
+    <!-- קיר ההודעות: צילומי מסך אמיתיים, חתוכים כך שאין שם, מספר או תמונת פרופיל -->
+    <div class="wallbox">
+      <h3 class="msgs-title rv">ההודעות עצמן</h3>
+      <p class="wall-sub rv">צילומי מסך אמיתיים מהוואטסאפ ומהאינסטגרם שלי. בלי שמות.</p>
+
+      <figure class="feat rv">
+        <blockquote>
+          <p>גם בהמשך לזום עכשיו, ובעיקר בהמשך לכל הליווי- רציתי להגיד שוב תודה רבה.</p>
+          <p>אני מרגישה שתכלס כל היעדים שלי מהתהליך הזה הושג- ללא ספק בזכותך.</p>
+          <p>אתה מהמם, שקשה להסביר במילים, ואני בטוחהההה שתגיע הכי רחוק עם העשייה הזו! לאורך כל התהליך ואחרי כל פגישה סיימתי בהרגשה ממש מעצימה. וזה פרייסלס מבחינתי. ולהגיד שאתה מעורר השראה וזה סוחף.</p>
+          <p><mark>זה מטורף שתוך חודש וחצי הפחד או החשש הגדול שלי מלחלום השתנה מקצה לקצה.</mark></p>
+          <p>גם אם לא אצליח להתמיד בכתיבת החלומות אני יודעת שתהליך שעשינו ילווה אותי לכל החיים. אז תודה תודה תודה ושוב פעם תודה 💜</p>
+        </blockquote>
+        <figcaption>הודעה בוואטסאפ, בסוף הליווי. זו מי שאמרה בהתחלה ״אני שונאת לחלום״.</figcaption>
+      </figure>
+
+      <div class="wall">
+        <picture><source srcset="/sicha-assets/img/t/soldier.webp" type="image/webp"><img src="/sicha-assets/img/t/soldier.jpg" width="900" height="1073" loading="lazy" decoding="async" alt="הודעה מלוחם משוחרר: אחרי כמה ימים הסיוטים נעלמו"></picture>
+        <picture><source srcset="/sicha-assets/img/t/saved.webp" type="image/webp"><img src="/sicha-assets/img/t/saved.jpg" width="900" height="1216" loading="lazy" decoding="async" alt="הודעות: הוא הציל לי את החלומות, הפסקתי לחלום חלומות רעים"></picture>
+        <picture><source srcset="/sicha-assets/img/t/week.webp" type="image/webp"><img src="/sicha-assets/img/t/week.jpg" width="900" height="613" loading="lazy" decoding="async" alt="הודעה: כבר אחרי שבוע וחצי מרגיש שיפור"></picture>
+        <picture><source srcset="/sicha-assets/img/t/ending.webp" type="image/webp"><img src="/sicha-assets/img/t/ending.jpg" width="900" height="662" loading="lazy" decoding="async" alt="הודעה: אני כותבת את החלומות עם סוף אחר וזה מדהים"></picture>
+        <picture><source srcset="/sicha-assets/img/t/life.webp" type="image/webp"><img src="/sicha-assets/img/t/life.jpg" width="900" height="802" loading="lazy" decoding="async" alt="הודעה: המחברת תהיה ליד המיטה ותתמלא כל בוקר"></picture>
       </div>
+      <details class="more">
+        <summary><span>עוד 11 הודעות</span><svg><use href="#i-left"/></svg></summary>
+        <div class="wall">
+          <picture><source srcset="/sicha-assets/img/t/story1.webp" type="image/webp"><img src="/sicha-assets/img/t/story1.jpg" width="900" height="719" loading="lazy" decoding="async" alt="תגובה לסטורי: ההדרכה שלך ממש עזרה לי לנתב את החלימה"></picture>
+          <picture><source srcset="/sicha-assets/img/t/workshop.webp" type="image/webp"><img src="/sicha-assets/img/t/workshop.jpg" width="900" height="563" loading="lazy" decoding="async" alt="הודעה אחרי סדנה: תודה רבה על ההרצאה"></picture>
+          <picture><source srcset="/sicha-assets/img/t/science.webp" type="image/webp"><img src="/sicha-assets/img/t/science.jpg" width="825" height="910" loading="lazy" decoding="async" alt="הודעה: מהרגע שנפתחתי לעולם החלומות אני לא מפסיקה לחשוב על זה"></picture>
+          <picture><source srcset="/sicha-assets/img/t/zoom.webp" type="image/webp"><img src="/sicha-assets/img/t/zoom.jpg" width="900" height="916" loading="lazy" decoding="async" alt="הודעה אחרי מפגש זום: יפה לראות כמה אתה קשוב ואנושי"></picture>
+          <picture><source srcset="/sicha-assets/img/t/grandpa.webp" type="image/webp"><img src="/sicha-assets/img/t/grandpa.jpg" width="849" height="1705" loading="lazy" decoding="async" alt="הודעה ארוכה על חלום שעזר לסגור מעגל"></picture>
+          <picture><source srcset="/sicha-assets/img/t/journal.webp" type="image/webp"><img src="/sicha-assets/img/t/journal.jpg" width="861" height="1545" loading="lazy" decoding="async" alt="הודעה: אימצתי ממך את כתיבת יומן החלומות"></picture>
+          <picture><source srcset="/sicha-assets/img/t/year.webp" type="image/webp"><img src="/sicha-assets/img/t/year.jpg" width="900" height="260" loading="lazy" decoding="async" alt="הודעה: קרוב לשנה מתעדת בזכותך"></picture>
+          <picture><source srcset="/sicha-assets/img/t/story2.webp" type="image/webp"><img src="/sicha-assets/img/t/story2.jpg" width="900" height="608" loading="lazy" decoding="async" alt="תגובה לסטורי: למדתי בזכותך איך לכתוב יומן חלומות"></picture>
+          <picture><source srcset="/sicha-assets/img/t/pilot.webp" type="image/webp"><img src="/sicha-assets/img/t/pilot.jpg" width="900" height="556" loading="lazy" decoding="async" alt="מכתב ממשתתף בפיילוט"></picture>
+          <picture><source srcset="/sicha-assets/img/t/try.webp" type="image/webp"><img src="/sicha-assets/img/t/try.jpg" width="613" height="305" loading="lazy" decoding="async" alt="הודעה: עודדת אותי לחזור לרשום חלומות"></picture>
+          <picture><source srcset="/sicha-assets/img/t/content.webp" type="image/webp"><img src="/sicha-assets/img/t/content.jpg" width="900" height="723" loading="lazy" decoding="async" alt="הודעה: אתה מביא פה כל כך הרבה מידע מדהים"></picture>
+        </div>
+      </details>
     </div>
 
     <div class="cta rv"><a class="btn" href="#book">גם אני רוצה לבדוק את זה <svg><use href="#i-left"/></svg></a></div>

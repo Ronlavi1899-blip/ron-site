@@ -98,7 +98,9 @@ p{text-wrap:pretty}
 .hero__head{padding:clamp(1.6rem,6vh,3.5rem) var(--gutter) 0}
 .hero h1{font-size:clamp(2.85rem,13.2vw,4.6rem);line-height:.98;letter-spacing:-.025em}
 .hero h1 span{display:block}
-.hero h1 .l2{color:var(--dawn-hi)}
+.hero h1{font-size:clamp(2.6rem,11.6vw,4.2rem)}
+.hero h1 .l2{color:var(--dawn-hi);font-size:.56em;line-height:1.14;letter-spacing:-.01em;font-weight:700;margin-top:.9rem;max-width:17ch}
+@media (min-width:900px){.hero h1{font-size:clamp(3.4rem,5.4vw,5.4rem)!important}}
 .hero h1 span{animation:rise 1.1s var(--ease) both}
 .hero h1 .l2{animation-delay:.18s}
 .hero .eyebrow{animation:rise 1s var(--ease) both}
@@ -127,7 +129,9 @@ p{text-wrap:pretty}
 
 /* ---------- סרטון ---------- */
 .video{background:var(--deep);color:#eef0f5;padding-block:clamp(2rem,6vw,4rem) clamp(5rem,13vw,8rem)}
-.video__label{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,5.6vw,2.1rem);line-height:1.25;max-width:22ch;margin-bottom:1.6rem}
+.video__h{font-size:clamp(2.1rem,9vw,3.6rem);max-width:16ch}
+.video__label{font-size:clamp(1.1rem,4.6vw,1.35rem);line-height:1.4;max-width:26ch;margin:1rem 0 1.6rem;color:var(--mist)}
+.video{padding-bottom:clamp(3rem,9vw,5rem)!important}
 .frame{position:relative;aspect-ratio:var(--ar,16/9);border-radius:20px;overflow:hidden;background:#0a0f1b;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 90px -40px rgba(0,0,0,.9),0 0 120px -30px rgba(232,184,102,.28)}
 .frame img,.frame video,.frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .frame__play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:#fff;font:inherit;background:linear-gradient(180deg,rgba(14,21,37,.25),rgba(14,21,37,.7))}
@@ -307,7 +311,7 @@ p{text-wrap:pretty}
 .offer h2{font-size:clamp(2rem,8.6vw,3.4rem);line-height:1.1}
 @media (min-width:900px){.offer .wrap{max-width:52rem}.offer h2{font-size:3.2rem}}
 .offer__get{margin-top:1.6rem;font-family:var(--display);font-weight:700;font-size:1.2rem}
-.offer .ticks{margin-top:.9rem}
+.offer .ticks{margin-top:1.6rem}
 .offer .ticks b{font-weight:700}
 .offer__line{margin-top:1.6rem;font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,5.4vw,1.6rem);line-height:1.3;max-width:24ch}
 .offer .fine{margin-top:.9rem}
@@ -362,36 +366,22 @@ fbq('init',SICHA.pixel);fbq('track','PageView');
     <a class="top__link" href="#book">לתאם שיחה</a>
   </div>
   <div class="hero__head" id="top">
-    <p class="eyebrow" style="color:var(--dawn-hi)">חצי שעה על הלילות שלך</p>
-    <h1><span>מה שלא קיבל מקום ביום,</span><span class="l2">לוקח מקום בלילה.</span></h1>
+    <p class="eyebrow" style="color:var(--dawn-hi)">חצי שעה איתי בזום, ללא עלות</p>
+    <h1><span>שיחה 1:1 על הלילות שלך.</span><span class="l2">להפוך את הלילה ממשהו שקורה לך למשהו שאתה מבין.</span></h1>
   </div>
   <div class="hero__foot">
-    <p class="hero__sub">זה לא אופי. זה הרגל, והרגל אפשר ללמוד מחדש.</p>
+    <p class="hero__sub">יוצאים עם הסבר, כיוון וצעד ראשון.</p>
     <a class="watch" href="#video"><i><svg><use href="#i-play"/></svg></i><span>לצפות בסרטון<small>למה זה קורה, ומה כן אפשר לשנות</small></span></a>
   </div>
 </header>
 
 <main>
-<!-- ============ ההצעה ============ -->
-<section class="offer" id="offer">
-  <div class="wrap narrow">
-    <p class="eyebrow rv">ההצעה שלי</p>
-    <h2 class="rv">חצי שעה איתי בזום.<br>אחד על אחד, ללא עלות.</h2>
-    <p class="offer__get rv">מה יוצא לך מזה:</p>
-    <ul class="ticks">
-      <li class="rv"><svg><use href="#i-check"/></svg><span><b>הסבר.</b> למה זה קורה דווקא לך, ולמה זה ממשיך לחזור.</span></li>
-      <li class="rv"><svg><use href="#i-check"/></svg><span><b>כיוון.</b> מה מחזיק את זה, ומה כן אפשר לשנות.</span></li>
-      <li class="rv"><svg><use href="#i-check"/></svg><span><b>צעד ראשון.</b> דבר אחד קטן לעשות כבר מחר בבוקר.</span></li>
-    </ul>
-    <p class="offer__line rv">בסוף השיחה כבר לא נשארים עם זה לבד בלילה.</p>
-    <p class="fine rv">אם זה מתאים, אספר גם על הליווי שלי. בלי התחייבות.</p>
-    <div class="cta rv"><a class="btn btn--night" href="#form-1">לקביעת חצי שעה איתי <svg><use href="#i-left"/></svg></a></div>
-  </div>
-</section>
 <!-- ============ סרטון ============ -->
 <section class="video" id="video">
   <div class="wrap">
-    <p class="video__label rv">בסרטון הקצר אני מסביר למה זה קורה, ומה כן אפשר לשנות.</p>
+    <p class="eyebrow rv" style="color:var(--dawn-hi)">לצפות עכשיו בסרטון</p>
+    <h2 class="video__h rv">מה שלא קיבל מקום ביום, <span class="dawn" style="color:var(--dawn-hi)">לוקח מקום בלילה.</span></h2>
+    <p class="video__label rv">זה לא אופי. זה הרגל, והרגל אפשר ללמוד מחדש.</p>
     <div class="frame rv" id="frame" style="--d:.1s">
       <!-- פוסטר להחלפה: פריים מתוך ה-VSL אחרי הצילום -->
       <picture><source srcset="/sicha-assets/img/vsl-poster.webp" type="image/webp"><img src="/sicha-assets/img/vsl-poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
@@ -399,6 +389,21 @@ fbq('init',SICHA.pixel);fbq('track','PageView');
       <div class="frame__meta"><span>רון לביא</span><span>סרטון קצר</span></div>
       <div class="frame__soon">הסרטון עולה ממש בקרוב.<br>בינתיים אפשר כבר לקבוע שיחה.</div>
     </div>
+  </div>
+</section>
+
+<!-- ============ ההצעה ============ -->
+<section class="offer" id="offer">
+  <div class="wrap narrow">
+    <p class="eyebrow rv">ההצעה שלי</p>
+    <h2 class="rv">מה יוצא לך<br>מחצי שעה איתי</h2>
+    <ul class="ticks">
+      <li class="rv"><svg><use href="#i-check"/></svg><span><b>הסבר.</b> למה זה קורה דווקא לך, ולמה זה ממשיך לחזור.</span></li>
+      <li class="rv"><svg><use href="#i-check"/></svg><span><b>כיוון.</b> מה מחזיק את זה, ומה כן אפשר לשנות.</span></li>
+      <li class="rv"><svg><use href="#i-check"/></svg><span><b>צעד ראשון.</b> דבר אחד קטן לעשות כבר מחר בבוקר.</span></li>
+    </ul>
+    <p class="offer__line rv">בסוף השיחה כבר לא נשארים עם זה לבד בלילה.</p>
+    <p class="fine rv">אם זה מתאים, אספר גם על הליווי שלי. בלי התחייבות.</p>
     <div class="slot" id="form-1">
       <p class="slot__t rv">רוצה לדבר על זה?</p>
       <p class="slot__s rv">משאירים פרטים, ומיד נפתח היומן שלי.</p>
@@ -406,7 +411,6 @@ fbq('init',SICHA.pixel);fbq('track','PageView');
     </div>
   </div>
 </section>
-
 <!-- ============ מתאים לך אם ============ -->
 <section class="sec paper">
   <div class="wrap">

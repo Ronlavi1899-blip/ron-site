@@ -252,6 +252,7 @@ p{text-wrap:pretty}
 .field input[dir=ltr]{text-align:right}
 .check{display:flex;gap:.65rem;align-items:flex-start;font-size:.95rem;margin:.3rem 0 1.3rem;cursor:pointer}
 .check input{width:1.25rem;height:1.25rem;margin-top:.2rem;accent-color:var(--night);flex:none}
+.check input.bad{outline:2px solid #b3261e;outline-offset:2px}
 .hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .form .btn{font-size:1.18rem;min-height:4rem}
 .form .btn[disabled]{opacity:.65;cursor:progress;transform:none}
@@ -645,7 +646,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');
         <label class="field"><span>שם</span><input name="name" type="text" autocomplete="given-name" required maxlength="80"></label>
         <label class="field"><span>וואטסאפ</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required maxlength="20" placeholder="050-0000000"></label>
         <label class="field"><span>מייל</span><input name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required maxlength="254"></label>
-        <label class="check"><input name="consent" type="checkbox"><span>אפשר לשלוח לי הודעות בוואטסאפ</span></label>
+        <label class="check"><input name="consent" type="checkbox" required><span>אני מאשר/ת לקבל הודעות בוואטסאפ על השיחה: אישור, תזכורת ושאלון קצר. אפשר להפסיק בכל רגע.</span></label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn--night btn--block" type="submit">כן רון, בוא נדבר חצי שעה</button>
         <p class="form__err" role="alert"></p>
@@ -752,8 +753,8 @@ fbq('init',SICHA.pixel);fbq('track','PageView');
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     var f=form.elements,name=f.name.value.trim(),phone=f.phone.value.trim(),email=f.email.value.trim();
-    var e1=bad('name',name.length<2),e2=bad('phone',phone.replace(/\D/g,'').length<9),e3=bad('email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
-    if(e1||e2||e3){err.textContent=e1?'חסר שם.':e2?'מספר הוואטסאפ לא נראה תקין.':'כתובת המייל לא נראית תקינה.';err.classList.add('on');(e1?f.name:e2?f.phone:f.email).focus();return}
+    var e1=bad('name',name.length<2),e2=bad('phone',phone.replace(/\D/g,'').length<9),e3=bad('email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)),e4=bad('consent',!f.consent.checked);
+    if(e1||e2||e3||e4){err.textContent=e1?'חסר שם.':e2?'מספר הוואטסאפ לא נראה תקין.':e3?'כתובת המייל לא נראית תקינה.':'כדי לתאם את השיחה צריך לאשר הודעות בוואטסאפ.';err.classList.add('on');(e1?f.name:e2?f.phone:e3?f.email:f.consent).focus();return}
     err.classList.remove('on');
     if(C.preview){form.style.display='none';done.classList.add('on');done.querySelector('p').textContent='זו תצוגה מקדימה, אז שום דבר לא נשלח. בדף האמיתי הפרטים נשמרים והיומן נפתח.';toCal.style.display='none';return}
     btn.disabled=true;var label=btn.textContent;btn.textContent='שולח...';

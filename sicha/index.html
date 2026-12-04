@@ -326,6 +326,33 @@ p{text-wrap:pretty}
 .tale q,.tale .q{font-family:var(--display);font-weight:700;quotes:none}
 .tale__hedge{margin-top:1.3rem!important;padding-top:1.2rem;border-top:1px solid var(--line-d);color:var(--mist)}
 .tale__hedge b{color:#fff;display:block;font-family:var(--display);font-size:1.25rem;margin-bottom:.3rem}
+
+/* --- 4.12 (ג): פתיחה קצרה, בלי תמונה, הסרטון במסך הראשון --- */
+.hero{display:block;min-height:0;padding-bottom:clamp(2.6rem,8vw,4.5rem);background:radial-gradient(130% 55% at 50% 100%,rgba(201,138,43,.30),rgba(201,138,43,.07) 48%,transparent 72%),linear-gradient(180deg,#0a0f1d 0%,var(--deep) 55%,#18243f 100%)}
+.hero::before{display:none}
+.hero::after{inset:0 0 45% 0}
+.hero__head{padding-top:clamp(1.1rem,3.5vh,2.4rem)}
+.hero__kicker{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--dawn-hi);margin-bottom:.8rem;animation:rise 1s var(--ease) both}
+.hero h1{font-size:clamp(2.5rem,11.4vw,4.4rem);line-height:1.03}
+.hero h1 .l2{font-size:1em;font-weight:900;line-height:1.03;letter-spacing:inherit;margin-top:0;max-width:none}
+.hero__video{padding:clamp(1.5rem,5vw,2.4rem) var(--gutter) 0;max-width:62rem;margin-inline:auto;animation:rise 1.2s .3s var(--ease) both}
+.hero__bar{display:flex;align-items:center;justify-content:center;gap:.55rem;font-family:var(--display);font-weight:700;font-size:1rem;color:#1a1408;background:var(--dawn-hi);border-radius:16px 16px 0 0;padding:.6rem 1rem}
+.hero__bar svg{width:.85rem;height:.85rem}
+.hero__bar+.frame{border-top-left-radius:0;border-top-right-radius:0}
+.hero__form{margin:clamp(1.8rem,6vw,2.6rem) auto 0;max-width:26rem}
+.hero__form .form{opacity:1;transform:none}
+.hero__cta{margin-top:1.4rem;text-align:center}
+.hero__cta .btn{width:100%;max-width:26rem}
+.hero__cta p{margin-top:.8rem;font-size:.92rem;color:var(--mist)}
+.video{padding-top:clamp(3rem,9vw,5rem)!important}
+@media (min-width:900px){
+  .hero{display:block}
+  .hero::after{inset:0 0 45% 0}
+  .hero__head{text-align:center;max-width:62rem;margin-inline:auto;padding-top:1.5rem}
+  .hero h1{font-size:clamp(3.2rem,5vw,4.8rem)!important}
+  .hero__video{max-width:52rem}
+  .hero__form{text-align:center}.hero__form .form{text-align:start}
+}
 </style>
 <script>
 window.SICHA={
@@ -355,40 +382,37 @@ fbq('init',SICHA.pixel);fbq('track','PageView');
 
 <!-- ============ פתיחה ============ -->
 <header class="hero">
-  <!-- תמונה להחלפה: hero-m (נייד, 9:16) ו-hero-d (מחשב). רון לבד בפריים. -->
-  <picture class="hero__img">
-    <source media="(min-width:900px)" srcset="/sicha-assets/img/hero-d.webp" type="image/webp">
-    <source srcset="/sicha-assets/img/hero-m.webp" type="image/webp">
-    <img src="/sicha-assets/img/hero-m.jpg" alt="רון לביא" width="810" height="1440" fetchpriority="high" decoding="async">
-  </picture>
   <div class="top">
     <a class="brand" href="#top" aria-label="רון לביא">רון לביא</a>
     <a class="top__link" href="#book">לתאם שיחה</a>
   </div>
   <div class="hero__head" id="top">
-    <p class="eyebrow" style="color:var(--dawn-hi)">חצי שעה איתי בזום, ללא עלות</p>
-    <h1><span>שיחה 1:1 על הלילות שלך.</span><span class="l2">להפוך את הלילה ממשהו שקורה לך למשהו שאתה מבין.</span></h1>
+    <p class="hero__kicker">שיחה 1:1 על הלילות שלך</p>
+    <h1><span>מלילה שקורה לך</span><span class="l2">ללילה שאתה מבין.</span></h1>
   </div>
-  <div class="hero__foot">
-    <p class="hero__sub">יוצאים עם הסבר, כיוון וצעד ראשון.</p>
-    <a class="watch" href="#video"><i><svg><use href="#i-play"/></svg></i><span>לצפות בסרטון<small>למה זה קורה, ומה כן אפשר לשנות</small></span></a>
+  <div class="hero__video" id="video">
+    <p class="hero__bar"><svg><use href="#i-play"/></svg>לצפות עכשיו בסרטון</p>
+    <div class="frame" id="frame" style="--d:.1s">
+      <!-- פוסטר להחלפה: פריים מתוך ה-VSL אחרי הצילום -->
+      <picture><source srcset="/sicha-assets/img/vsl-poster.webp" type="image/webp"><img src="/sicha-assets/img/vsl-poster.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async"></picture>
+      <button class="frame__play" type="button" id="play" aria-label="לנגן את הסרטון"><b><svg><use href="#i-play"/></svg></b></button>
+      <div class="frame__meta"><span>רון לביא</span><span>סרטון קצר</span></div>
+      <div class="frame__soon">הסרטון עולה ממש בקרוב.<br>בינתיים אפשר כבר לקבוע שיחה.</div>
+    </div>
+    <div class="slot hero__form" id="form-1">
+      <p class="slot__t">חצי שעה איתי בזום, ללא עלות</p>
+      <p class="slot__s">משאירים פרטים, ומיד נפתח היומן שלי.</p>
+      <div data-slot></div>
+    </div>
   </div>
 </header>
 
 <main>
 <!-- ============ סרטון ============ -->
-<section class="video" id="video">
+<section class="video">
   <div class="wrap">
-    <p class="eyebrow rv" style="color:var(--dawn-hi)">לצפות עכשיו בסרטון</p>
     <h2 class="video__h rv">מה שלא קיבל מקום ביום, <span class="dawn" style="color:var(--dawn-hi)">לוקח מקום בלילה.</span></h2>
     <p class="video__label rv">זה לא אופי. זה הרגל, והרגל אפשר ללמוד מחדש.</p>
-    <div class="frame rv" id="frame" style="--d:.1s">
-      <!-- פוסטר להחלפה: פריים מתוך ה-VSL אחרי הצילום -->
-      <picture><source srcset="/sicha-assets/img/vsl-poster.webp" type="image/webp"><img src="/sicha-assets/img/vsl-poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
-      <button class="frame__play" type="button" id="play" aria-label="לנגן את הסרטון"><b><svg><use href="#i-play"/></svg></b></button>
-      <div class="frame__meta"><span>רון לביא</span><span>סרטון קצר</span></div>
-      <div class="frame__soon">הסרטון עולה ממש בקרוב.<br>בינתיים אפשר כבר לקבוע שיחה.</div>
-    </div>
   </div>
 </section>
 
@@ -404,11 +428,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');
     </ul>
     <p class="offer__line rv">בסוף השיחה כבר לא נשארים עם זה לבד בלילה.</p>
     <p class="fine rv">אם זה מתאים, אספר גם על הליווי שלי. בלי התחייבות.</p>
-    <div class="slot" id="form-1">
-      <p class="slot__t rv">רוצה לדבר על זה?</p>
-      <p class="slot__s rv">משאירים פרטים, ומיד נפתח היומן שלי.</p>
-      <div data-slot></div>
-    </div>
+    <div class="cta rv"><a class="btn btn--night" href="#book">לקביעת חצי שעה איתי <svg><use href="#i-left"/></svg></a></div>
   </div>
 </section>
 <!-- ============ מתאים לך אם ============ -->

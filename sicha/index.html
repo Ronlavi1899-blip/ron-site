@@ -143,6 +143,9 @@ p{text-wrap:pretty}
 .frame__meta span{background:rgba(10,15,27,.7);backdrop-filter:blur(6px);padding:.3rem .7rem;border-radius:999px}
 .frame__soon{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:1.5rem;background:rgba(10,15,27,.88);font-family:var(--display);font-weight:700;font-size:1.2rem}
 .frame.is-soon .frame__soon{display:grid}
+.frame__sound{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:.9rem 0 0;border:0;background:transparent;cursor:pointer;font:inherit;color:#1a1408}
+.frame__sound span{display:inline-flex;align-items:center;gap:.5rem;background:var(--dawn-hi);font-weight:800;font-size:1rem;padding:.6rem 1.15rem;border-radius:999px;box-shadow:0 10px 30px -8px rgba(0,0,0,.7)}
+.frame__sound svg{width:.85rem;height:.85rem}
 @media (min-width:900px){.video .wrap{max-width:60rem}}
 
 /* ---------- מתאים לך אם ---------- */
@@ -733,6 +736,36 @@ fbq('init',SICHA.pixel);fbq('track','PageView');
     if(window.fbq)fbq('trackCustom','VSLPlay',{page:C.page});
   });
 
+  /* הסרטון מתחיל לבד בלי קול (הכתוביות צרובות). נגיעה: קול, מההתחלה. אם הדפדפן חוסם, נשאר הפוסטר עם כפתור הנגן. */
+  (function(){
+    var conn=navigator.connection||{};
+    if(!C.vsl||embed(C.vsl)||conn.saveData||/[?&]noauto=1/.test(location.search))return;
+    var v=d.createElement('video'),on=false,loud=false;
+    v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';
+    v.setAttribute('muted','');v.setAttribute('playsinline','');
+    v.src=C.vsl;
+    function sound(){
+      if(loud)return;loud=true;
+      v.muted=false;v.controls=true;
+      try{v.currentTime=0}catch(e){}
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+      var b=frame.querySelector('.frame__sound');if(b)b.remove();
+      if(window.fbq)fbq('trackCustom','VSLPlay',{page:C.page});
+    }
+    v.addEventListener('playing',function(){
+      if(on||!play.isConnected)return;on=true;
+      frame.innerHTML='';frame.appendChild(v);
+      var b=d.createElement('button');b.type='button';b.className='frame__sound';b.setAttribute('aria-label','להפעיל קול ולצפות מההתחלה');
+      b.innerHTML='<span><svg><use href="#i-play"/></svg>להפעיל קול</span>';
+      b.addEventListener('click',sound);frame.appendChild(b);
+      if('IntersectionObserver' in window)new IntersectionObserver(function(es){
+        if(loud)return;
+        if(es[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause();
+      },{threshold:.25}).observe(frame);
+    });
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  })();
+
   /* כפתור צף: מופיע אחרי הסרטון, נעלם כשהטופס על המסך */
   var dock=$('#dock'),book=$('#book'),video=$('#video'),past=false,atForm=false,ctas=0;
   function sync(){dock.classList.toggle('on',past&&!atForm&&ctas<1)}
@@ -777,6 +810,6 @@ fbq('init',SICHA.pixel);fbq('track','PageView');
 })();
 </script>
 <script>/* מונה כניסות אנונימי - בלי עוגיות ובלי פרטים אישיים */(function(){try{var q=new URLSearchParams(location.search),s=q.get('utm_source')||(q.get('fbclid')?'meta':'')||(document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'');if(s.indexOf('ronladreams')>-1)s='';new Image().src='https://2-29-124-72.sslip.io/hooks/hit?p=sicha&s='+encodeURIComponent(s.slice(0,40))+'&t='+Date.now()}catch(e){}})();</script>
-<script>/* מדידה אנונימית: זמן בדף, צפייה בסרטון, הגעה לטופס */(function(){try{var B='https://2-29-124-72.sslip.io/hooks/hit?p=sicha&e=',sent={};function ev(e,v){var k=e+v;if(sent[k])return;sent[k]=1;new Image().src=B+e+'&v='+v+'&t='+Date.now()}var sec=0,marks=[10,30,60,120,300];setInterval(function(){if(document.visibilityState==='visible'){sec++;if(marks.length&&sec>=marks[0])ev('t',marks.shift())}},1000);document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VIDEO')ev('v',0)},true);document.addEventListener('timeupdate',function(e){var v=e.target;if(!v||v.tagName!=='VIDEO'||!v.duration)return;var p=v.currentTime/v.duration*100;[25,50,75,95].forEach(function(m){if(p>=m)ev('v',m)})},true);var fs=document.querySelectorAll('form.lead');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)ev('f','see')})},{threshold:.5});fs.forEach(function(f){io.observe(f)})}document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('form.lead'))ev('f','start')});document.addEventListener('submit',function(e){if(e.target.matches&&e.target.matches('form.lead'))ev('f','send')},true)}catch(e){}})();</script>
+<script>/* מדידה אנונימית: זמן בדף, צפייה בסרטון, הגעה לטופס */(function(){try{var B='https://2-29-124-72.sslip.io/hooks/hit?p=sicha&e=',sent={};function ev(e,v){var k=e+v;if(sent[k])return;sent[k]=1;new Image().src=B+e+'&v='+v+'&t='+Date.now()}var sec=0,marks=[10,30,60,120,300];setInterval(function(){if(document.visibilityState==='visible'){sec++;if(marks.length&&sec>=marks[0])ev('t',marks.shift())}},1000);function vs(e){var v=e.target;if(v&&v.tagName==='VIDEO'&&!v.muted&&!v.paused)ev('v',0)}document.addEventListener('play',vs,true);document.addEventListener('volumechange',vs,true);document.addEventListener('timeupdate',function(e){var v=e.target;if(!v||v.tagName!=='VIDEO'||!v.duration)return;var p=v.currentTime/v.duration*100;[25,50,75,95].forEach(function(m){if(p>=m)ev('v',m)})},true);var fs=document.querySelectorAll('form.lead');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)ev('f','see')})},{threshold:.5});fs.forEach(function(f){io.observe(f)})}document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('form.lead'))ev('f','start')});document.addEventListener('submit',function(e){if(e.target.matches&&e.target.matches('form.lead'))ev('f','send')},true)}catch(e){}})();</script>
 </body>
 </html>

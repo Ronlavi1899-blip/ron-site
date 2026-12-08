@@ -456,7 +456,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
     function start(){
       var v=d.createElement('video'),on=false,loud=false;
       v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='metadata';v.loop=false;
-      v.setAttribute('muted','');v.setAttribute('playsinline','');
+      v.autoplay=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('autoplay','');v.className='frame__auto';
       if(C.poster)v.poster=C.poster;
       v.src=C.vsl;
       function sound(){
@@ -469,7 +469,8 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
       }
       v.addEventListener('playing',function(){
         if(on||!play.isConnected)return;on=true;
-        frame.innerHTML='';frame.appendChild(v);
+        /* לא מוציאים את הסרטון מהדף (ספארי עוצר אותו). מסירים רק את מה שמעליו. */
+        [].slice.call(frame.children).forEach(function(c){if(c!==v)c.remove()});
         var b=d.createElement('button');b.type='button';b.className='frame__sound';b.setAttribute('aria-label','להפעיל קול ולצפות מההתחלה');
         b.innerHTML='<span><svg><use href="#i-play"/></svg>הפעלת קול</span>';
         b.addEventListener('click',sound);frame.appendChild(b);
@@ -478,7 +479,10 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
           if(es[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause();
         },{threshold:.25}).observe(frame);
       });
-      var p=v.play();if(p&&p.catch)p.catch(function(){});
+      /* אייפון מנגן אוטומטית רק סרטון שכבר נמצא בדף ונראה על המסך, לכן הוא נכנס מיד, מתחת לתמונה */
+      frame.insertBefore(v,frame.firstChild);
+      function go(){if(on||loud)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+      go();v.addEventListener('loadedmetadata',go);v.addEventListener('canplay',go);
     }
     /* מתחילים רק אחרי שהדף עצמו נטען, כדי שהסרטון לא יעכב את המסך הראשון */
     if(d.readyState==='complete')start();else window.addEventListener('load',start);

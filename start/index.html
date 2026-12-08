@@ -276,6 +276,13 @@ p{text-wrap:pretty}
 .frame__sound svg{width:1.05rem;height:1.05rem}
 .about__img{display:block;margin-top:1.6rem;border-radius:20px;overflow:hidden;aspect-ratio:4/4.2;max-width:26rem}
 .about__img img{width:100%;height:100%;object-fit:cover;object-position:35% 62%;display:block}
+
+/* יומן מוטמע אחרי השליחה */
+.done .cal{margin:0 -.6rem 1rem;border-radius:14px;overflow:hidden;background:#fff}
+.done .cal iframe{display:block;width:100%;height:1150px;border:0}
+.done p{margin:.4rem 0 1rem}
+.done i{display:none}
+@media(min-width:760px){.done .cal iframe{height:720px}}
 </style>
 <script>
 window.SICHA={
@@ -285,6 +292,7 @@ window.SICHA={
   vslAspect:"16/9",
   poster:"/start-assets/poster.jpg",
   booking:"https://meet.2-29-124-72.sslip.io/call",
+  bookingEmbed:"https://calendar.google.com/calendar/appointments/schedules/AcZssZ3l2DhNcYn1ZjfQuZV4QZRYn4x_ANVvH4W03zTE9arqP7cBE0O02djrQ51qG6ZZBo8z6gWbyRTD?gv=true",
   api:"https://ron-lead-api.pages.dev/api/lead",
   pixel:"2052524092097609",
   // בדיקה מקומית: בלי פיקסל, בלי מונים, והטופס לא שולח לשום כתובת
@@ -350,9 +358,10 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
       </form>
       <div class="done" tabindex="-1">
         <i><svg><use href="#i-check"/></svg></i>
-        <h3>קיבלתי, תודה.</h3>
-        <p>נשאר צעד אחד: לבחור שעה ביומן. בלי שעה אין שיחה.</p>
-        <a class="btn btn--night btn--block toCal" href="#">לבחירת שעה <svg><use href="#i-left"/></svg></a>
+        <h3>חכי, עוד לא קבעת.</h3>
+        <p>בלי שעה אין שיחה.</p>
+        <div class="cal"></div>
+        <a class="btn btn--night btn--block toCal" href="#" target="_blank" rel="noopener">לבחירת שעה <svg><use href="#i-left"/></svg></a>
       </div>
     </div>
   </div>
@@ -487,6 +496,14 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
   d.querySelectorAll('.form').forEach(function(box){
   var form=box.querySelector('form'),err=form.querySelector('.form__err'),btn=form.querySelector('button[type=submit]'),done=box.querySelector('.done'),toCal=box.querySelector('.toCal');
   toCal.href=C.booking;
+  function showCal(){
+    form.style.display='none';done.classList.add('on');
+    var c=done.querySelector('.cal');
+    if(C.bookingEmbed&&!c.firstChild){var fr=d.createElement('iframe');fr.src=C.bookingEmbed;fr.title='בחירת שעה ביומן';fr.loading='eager';c.appendChild(fr)}
+    box.classList.add('booked');
+    done.focus({preventScroll:true});
+    box.scrollIntoView({block:'start',behavior:'smooth'});
+  }
   function bad(name,on){form.elements[name].classList.toggle('bad',on);return on}
   form.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('bad')});
   function step2(){
@@ -503,16 +520,14 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
     var e1=bad('name',name.length<2),e2=bad('phone',phone.replace(/\D/g,'').length<9),e3=bad('email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)),e4=bad('consent',!f.consent.checked);
     if(e1||e2||e3||e4){err.textContent=e1?'חסר שם.':e2?'מספר הוואטסאפ לא נראה תקין.':e3?'כתובת המייל לא נראית תקינה.':'כדי לתאם את השיחה צריך לאשר הודעות בוואטסאפ.';err.classList.add('on');(e1?f.name:e2?f.phone:e3?f.email:f.consent).focus();return}
     err.classList.remove('on');
-    if(C.local){form.style.display='none';done.classList.add('on');done.querySelector('p').textContent='זו תצוגה מקומית, אז שום דבר לא נשלח. בדף האמיתי הפרטים נשמרים והיומן נפתח.';toCal.style.display='none';return}
+    if(C.local){showCal();return}
     btn.disabled=true;var label=btn.textContent;btn.textContent='שולח...';
     fetch(C.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:C.page,name:name,phone:phone,email:email,whatsappConsent:f.consent.checked,website:f.website.value,utm:location.search.slice(0,600)})})
     .then(function(r){return r.json().then(function(j){return{ok:r.ok&&j&&j.ok,j:j}})})
     .then(function(r){
       if(!r.ok)throw new Error((r.j&&r.j.code)||'fail');
       if(window.fbq)fbq('track','Lead',{content_name:'sicha-'+C.page},{eventID:'lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)});
-      form.style.display='none';done.classList.add('on');done.focus({preventScroll:true});
-      done.scrollIntoView({block:'center',behavior:'smooth'});
-      setTimeout(function(){location.href=C.booking},2600);
+      showCal();
     })
     .catch(function(e){
       btn.disabled=false;btn.textContent=label;

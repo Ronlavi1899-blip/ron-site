@@ -296,6 +296,7 @@ window.SICHA={
   vslAspect:"16/9",
   poster:"/start-assets/poster.jpg",
   booking:"https://meet.2-29-124-72.sslip.io/call",
+  posterAnim:"/start-assets/preview.webp",
   bookingEmbed:"https://calendar.google.com/calendar/appointments/schedules/AcZssZ3l2DhNcYn1ZjfQuZV4QZRYn4x_ANVvH4W03zTE9arqP7cBE0O02djrQ51qG6ZZBo8z6gWbyRTD?gv=true",
   api:"https://ron-lead-api.pages.dev/api/lead",
   pixel:"2052524092097609",
@@ -483,6 +484,15 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
       frame.insertBefore(v,frame.firstChild);
       function go(){if(on||loud)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
       go();v.addEventListener('loadedmetadata',go);v.addEventListener('canplay',go);
+      /* אם הטלפון חוסם ניגון אוטומטי (למשל מצב חיסכון בסוללה), התמונה מתחלפת לקטע קצר שזז, בלי קול. נגיעה מנגנת את הסרטון. */
+      var fell=false;
+      function fallback(){
+        if(on||loud||fell||!C.posterAnim)return;fell=true;
+        var im=frame.querySelector('img');if(!im)return;
+        var a=new Image();a.onload=function(){if(!on&&!loud)im.src=C.posterAnim};a.src=C.posterAnim;
+      }
+      var p0=v.play();if(p0&&p0.catch)p0.catch(function(e){if(e&&e.name==='NotAllowedError')fallback()});
+      setTimeout(fallback,3500);
     }
     /* מתחילים רק אחרי שהדף עצמו נטען, כדי שהסרטון לא יעכב את המסך הראשון */
     if(d.readyState==='complete')start();else window.addEventListener('load',start);

@@ -328,7 +328,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
   </div>
   <div class="hero__video" id="video">
     <div class="frame" id="frame">
-      <img src="/start-assets/poster.jpg" alt="" fetchpriority="high" decoding="async">
+      <video class="frame__auto" src="/start-assets/vsl.mp4" poster="/start-assets/poster.jpg" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
       <button class="frame__play" type="button" id="play" aria-label="לנגן את הסרטון"><b><svg><use href="#i-play"/></svg></b></button>
       <div class="frame__meta"><span>רון לביא</span><span>4 דקות</span></div>
       <div class="frame__soon">הסרטון ייכנס כאן.<br>בינתיים אפשר כבר לקבוע שיחה.</div>
@@ -352,7 +352,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
         <label class="field"><span>מייל</span><input name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required maxlength="254"></label>
         <label class="check"><input name="consent" type="checkbox" required><span>אני מאשרת לקבל הודעות ותזכורות לגבי הפגישה שלנו ממך.</span></label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn--night btn--block" type="submit">לבחירת שעה ביומן</button>
+        <button class="btn btn--night btn--block" type="submit">שלחי</button>
         </div>
         <p class="form__err" role="alert"></p>
         <p class="form__fine">חצי שעה בזום. ללא עלות. אין שום לחץ להתקדם.<br>הפרטים נשמרים אצלי בלבד. <a href="https://www.mailflow.co.il/api/public/privacy/728132e4-72e8-47cd-a62e-764b831aa155" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
@@ -450,52 +450,44 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
     if(window.fbq)fbq('trackCustom','VSLPlay',{page:C.page});
   });
 
-  /* ניגון אוטומטי בלי קול (דפדפנים חוסמים ניגון עם קול). נגיעה: קול, מההתחלה. אם הדפדפן חוסם, נשאר הפוסטר עם כפתור הנגן. */
+  /* ניגון אוטומטי בלי קול. הסרטון כבר ב-HTML עם autoplay muted playsinline, כך שהדפדפן מתחיל לבד מיד.
+     כאן רק: כפתור "הפעלת קול" כשהוא מתנגן, עצירה כשיוצאים מהמסך, וגיבוי כשהטלפון חוסם (מצב חיסכון בסוללה). */
   (function(){
+    var v=frame.querySelector('video.frame__auto');if(!v)return;
     var conn=navigator.connection||{};
-    if(!C.vsl||embed(C.vsl)||conn.saveData||/[?&]noauto=1/.test(location.search))return;
-    function start(){
-      var v=d.createElement('video'),on=false,loud=false;
-      v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='metadata';v.loop=false;
-      v.autoplay=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('autoplay','');v.className='frame__auto';
-      if(C.poster)v.poster=C.poster;
-      v.src=C.vsl;
-      function sound(){
-        if(loud)return;loud=true;
-        v.muted=false;v.controls=true;
-        try{v.currentTime=0}catch(e){}
-        var p=v.play();if(p&&p.catch)p.catch(function(){});
-        var b=frame.querySelector('.frame__sound');if(b)b.remove();
-        if(window.fbq)fbq('trackCustom','VSLPlay',{page:C.page});
-      }
-      v.addEventListener('playing',function(){
-        if(on||!play.isConnected)return;on=true;
-        /* לא מוציאים את הסרטון מהדף (ספארי עוצר אותו). מסירים רק את מה שמעליו. */
-        [].slice.call(frame.children).forEach(function(c){if(c!==v)c.remove()});
-        var b=d.createElement('button');b.type='button';b.className='frame__sound';b.setAttribute('aria-label','להפעיל קול ולצפות מההתחלה');
-        b.innerHTML='<span><svg><use href="#i-play"/></svg>הפעלת קול</span>';
-        b.addEventListener('click',sound);frame.appendChild(b);
-        if('IntersectionObserver' in window)new IntersectionObserver(function(es){
-          if(loud)return;
-          if(es[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause();
-        },{threshold:.25}).observe(frame);
-      });
-      /* אייפון מנגן אוטומטית רק סרטון שכבר נמצא בדף ונראה על המסך, לכן הוא נכנס מיד, מתחת לתמונה */
-      frame.insertBefore(v,frame.firstChild);
-      function go(){if(on||loud)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
-      go();v.addEventListener('loadedmetadata',go);v.addEventListener('canplay',go);
-      /* אם הטלפון חוסם ניגון אוטומטי (למשל מצב חיסכון בסוללה), התמונה מתחלפת לקטע קצר שזז, בלי קול. נגיעה מנגנת את הסרטון. */
-      var fell=false;
-      function fallback(){
-        if(on||loud||fell||!C.posterAnim)return;fell=true;
-        var im=frame.querySelector('img');if(!im)return;
-        var a=new Image();a.onload=function(){if(!on&&!loud)im.src=C.posterAnim};a.src=C.posterAnim;
-      }
-      var p0=v.play();if(p0&&p0.catch)p0.catch(function(e){if(e&&e.name==='NotAllowedError')fallback()});
-      setTimeout(fallback,3500);
+    if(conn.saveData||/[?&]noauto=1/.test(location.search)){v.autoplay=false;v.removeAttribute('autoplay');v.pause();v.preload='none';return}
+    var on=false,loud=false,fell=false;
+    v.muted=true;v.defaultMuted=true;v.playsInline=true;
+    play.addEventListener('click',function(){try{v.pause()}catch(e){}});
+    function sound(){
+      if(loud)return;loud=true;
+      v.muted=false;v.controls=true;
+      try{v.currentTime=0}catch(e){}
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+      var b=frame.querySelector('.frame__sound');if(b)b.remove();
+      if(window.fbq)fbq('trackCustom','VSLPlay',{page:C.page});
     }
-    /* מתחילים רק אחרי שהדף עצמו נטען, כדי שהסרטון לא יעכב את המסך הראשון */
-    if(d.readyState==='complete')start();else window.addEventListener('load',start);
+    function shown(){
+      if(on||!play.isConnected)return;on=true;
+      [].slice.call(frame.children).forEach(function(c){if(c!==v)c.remove()});
+      var b=d.createElement('button');b.type='button';b.className='frame__sound';b.setAttribute('aria-label','להפעיל קול ולצפות מההתחלה');
+      b.innerHTML='<span><svg><use href="#i-play"/></svg>הפעלת קול</span>';
+      b.addEventListener('click',sound);frame.appendChild(b);
+      if('IntersectionObserver' in window)new IntersectionObserver(function(es){
+        if(loud)return;
+        if(es[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause();
+      },{threshold:.25}).observe(frame);
+    }
+    function fallback(){
+      if(on||loud||fell||!C.posterAnim)return;fell=true;
+      var a=new Image();a.alt='';a.className='frame__anim';
+      a.onload=function(){if(!on&&!loud&&play.isConnected)frame.insertBefore(a,v.nextSibling)};a.src=C.posterAnim;
+    }
+    v.addEventListener('playing',shown);
+    function go(){if(on||loud)return;var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='NotAllowedError')fallback()})}
+    if(!v.paused&&v.currentTime>0)shown();
+    go();v.addEventListener('loadedmetadata',go);v.addEventListener('canplay',go);
+    setTimeout(function(){if(!on)fallback()},3500);
   })();
 
   /* כפתור צף: מופיע אחרי הסרטון, נעלם כשהטופס על המסך */
@@ -518,11 +510,13 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
     done.focus({preventScroll:true});
     box.scrollIntoView({block:'start',behavior:'smooth'});
   }
+  /* מספר נייד ישראלי: 05XXXXXXXX, או 9725XXXXXXXX / +972 5X... */
+  function mobileIL(v){var n=String(v).replace(/\D/g,'');return /^05\d{8}$/.test(n)||/^9725\d{8}$/.test(n)}
   function bad(name,on){form.elements[name].classList.toggle('bad',on);return on}
   form.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('bad')});
   function step2(){
-    var f=form.elements,e1=bad('name',f.name.value.trim().length<2),e2=bad('phone',f.phone.value.replace(/\D/g,'').length<9);
-    if(e1||e2){err.textContent=e1?'חסר שם.':'מספר הפלאפון לא נראה תקין.';err.classList.add('on');(e1?f.name:f.phone).focus();return}
+    var f=form.elements,e1=bad('name',f.name.value.trim().length<2),e2=bad('phone',!mobileIL(f.phone.value));
+    if(e1||e2){err.textContent=e1?'חסר שם.':'צריך מספר נייד תקין, למשל 050-1234567.';err.classList.add('on');(e1?f.name:f.phone).focus();return}
     err.classList.remove('on');form.classList.add('is-2');f.email.focus({preventScroll:true});
     try{d.dispatchEvent(new CustomEvent('sicha-ev',{detail:'s2'}))}catch(e){}
   }
@@ -531,8 +525,8 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
     ev.preventDefault();
     if(!form.classList.contains('is-2')){step2();return}
     var f=form.elements,name=f.name.value.trim(),phone=f.phone.value.trim(),email=f.email.value.trim();
-    var e1=bad('name',name.length<2),e2=bad('phone',phone.replace(/\D/g,'').length<9),e3=bad('email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)),e4=bad('consent',!f.consent.checked);
-    if(e1||e2||e3||e4){err.textContent=e1?'חסר שם.':e2?'מספר הפלאפון לא נראה תקין.':e3?'כתובת המייל לא נראית תקינה.':'כדי לתאם את השיחה צריך לסמן את האישור.';err.classList.add('on');(e1?f.name:e2?f.phone:e3?f.email:f.consent).focus();return}
+    var e1=bad('name',name.length<2),e2=bad('phone',!mobileIL(phone)),e3=bad('email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)),e4=bad('consent',!f.consent.checked);
+    if(e1||e2||e3||e4){err.textContent=e1?'חסר שם.':e2?'צריך מספר נייד תקין, למשל 050-1234567.':e3?'כתובת המייל לא נראית תקינה.':'כדי לתאם את השיחה צריך לסמן את האישור.';err.classList.add('on');(e1?f.name:e2?f.phone:e3?f.email:f.consent).focus();return}
     err.classList.remove('on');
     if(C.local){showCal();return}
     btn.disabled=true;var label=btn.textContent;btn.textContent='שולח...';

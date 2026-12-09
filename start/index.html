@@ -44,7 +44,7 @@ ul,ol{list-style:none}
 h1,h2,h3{font-family:var(--display);font-weight:900;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
 p{text-wrap:pretty}
 ::selection{background:var(--dawn-soft);color:var(--ink)}
-:focus-visible{outline:2px solid var(--dawn-hi);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid var(--dawn-hi);outline-offset:2px;box-shadow:0 0 0 2px var(--night);border-radius:4px} .skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--night);color:#fff;padding:.7rem 1.1rem;z-index:200;font-weight:700;border-radius:0 0 8px 8px} .skip:focus{inset-inline-start:1rem}
 .wrap{max-width:68rem;margin-inline:auto;padding-inline:var(--gutter)}
 .narrow{max-width:40rem}
 .sec{padding-block:clamp(5rem,14vw,9rem);position:relative}
@@ -315,6 +315,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
 </script>
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></symbol>
@@ -344,7 +345,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
   </div>
 </header>
 
-<main>
+<main id="main">
 <!-- ============ 2. טופס, מיד מתחת לסרטון ============ -->
 <section class="sec book book--top" id="book">
   <div class="wrap book__grid">
@@ -472,7 +473,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
   (function(){
     var v=frame.querySelector('video.frame__auto');if(!v)return;
     var conn=navigator.connection||{};
-    if(conn.saveData||/[?&]noauto=1/.test(location.search)){v.autoplay=false;v.removeAttribute('autoplay');v.pause();v.preload='none';return}
+    if(conn.saveData||/[?&]noauto=1/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){v.autoplay=false;v.removeAttribute('autoplay');v.pause();v.preload='none';return}
     var on=false,loud=false,fell=false;
     v.muted=true;v.defaultMuted=true;v.playsInline=true;
     play.addEventListener('click',function(){try{v.pause()}catch(e){}});
@@ -531,8 +532,8 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
   }
   /* מספר נייד ישראלי: 05XXXXXXXX, או 9725XXXXXXXX / +972 5X... */
   function mobileIL(v){var n=String(v).replace(/\D/g,'');return /^05\d{8}$/.test(n)||/^9725\d{8}$/.test(n)}
-  function bad(name,on){form.elements[name].classList.toggle('bad',on);return on}
-  form.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('bad')});
+  function bad(name,on){var el=form.elements[name];el.classList.toggle('bad',on);if(on)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');return on}
+  form.addEventListener('input',function(e){if(e.target.classList){e.target.classList.remove('bad');e.target.removeAttribute('aria-invalid')}});
   function step2(){
     var f=form.elements,e1=bad('name',f.name.value.trim().length<2),e2=bad('phone',!mobileIL(f.phone.value));
     if(e1||e2){err.textContent=e1?'חסר שם.':'צריך מספר נייד תקין, למשל 050-1234567.';err.classList.add('on');(e1?f.name:f.phone).focus();return}

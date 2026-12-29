@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>לחזור לישון רצוף - תוך 30 יום - רון לביא</title>
+<meta name="description" content="לחזור לישון רצוף - תוך 30 יום. החזר כספי מלא אם אין שיפור.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1525">
+<meta property="og:title" content="לחזור לישון רצוף - תוך 30 יום - רון לביא">
+<meta property="og:description" content="לחזור לישון רצוף - תוך 30 יום. החזר כספי מלא אם אין שיפור.">
+<meta property="og:image" content="/sicha-assets/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="/sicha-assets/img/icon-32.png">
+<link rel="apple-touch-icon" href="/sicha-assets/img/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="/sicha-assets/fonts/rubik-900-hebrew.woff2" crossorigin>
+<style>
+@font-face{font-family:"Rubik";font-weight:700;font-display:swap;src:url(/sicha-assets/fonts/rubik-700-hebrew.woff2) format("woff2")}
+@font-face{font-family:"Rubik";font-weight:900;font-display:swap;src:url(/sicha-assets/fonts/rubik-900-hebrew.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Hebrew";font-weight:400;font-display:swap;src:url(/sicha-assets/fonts/ibm-plex-sans-hebrew-400-hebrew.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"IBM Plex Sans Hebrew";font-weight:400;font-display:swap;src:url(/sicha-assets/fonts/ibm-plex-sans-hebrew-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"IBM Plex Sans Hebrew";font-weight:500;font-display:swap;src:url(/sicha-assets/fonts/ibm-plex-sans-hebrew-500-hebrew.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Hebrew";font-weight:700;font-display:swap;src:url(/sicha-assets/fonts/ibm-plex-sans-hebrew-700-hebrew.woff2) format("woff2")}
+
+:root{
+  --paper:#faf6ef; --sand:#f1e9dc; --card:#fffdf9;
+  --ink:#1d1c1a; --ink-soft:#5f5a52;
+  --night:#1f2b45; --night-2:#2a3858; --deep:#0e1525;
+  --dawn:#c98a2b; --dawn-hi:#e8b866; --dawn-soft:#f3dfb8;
+  --mist:#c5cbd8;
+  --line:rgba(29,28,26,.14); --line-d:rgba(255,255,255,.14);
+  --display:"Rubik","Heebo",system-ui,sans-serif;
+  --body:"IBM Plex Sans Hebrew","Heebo",system-ui,sans-serif;
+  --gutter:clamp(1.25rem,5.5vw,3.5rem);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--deep);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,blockquote,figure,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:900;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:var(--dawn-soft);color:var(--ink)}
+:focus-visible{outline:3px solid var(--dawn-hi);outline-offset:2px;box-shadow:0 0 0 2px var(--night);border-radius:4px} .skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--night);color:#fff;padding:.7rem 1.1rem;z-index:200;font-weight:700;border-radius:0 0 8px 8px} .skip:focus{inset-inline-start:1rem}
+.wrap{max-width:68rem;margin-inline:auto;padding-inline:var(--gutter)}
+.narrow{max-width:40rem}
+.sec{padding-block:clamp(5rem,14vw,9rem);position:relative}
+.paper{background:var(--paper)} .sand{background:var(--sand)}
+.dark{background:var(--deep);color:#eef0f5}
+.eyebrow{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.9rem;letter-spacing:.02em;color:var(--dawn);margin-bottom:1.1rem}
+.eyebrow::before{content:"";width:1.6rem;height:2px;background:currentColor;border-radius:2px;flex:none}
+/* 6.12 רון: בלי מיני כותרות עם מקף. מוסתרות, לא נמחקו */
+.eyebrow{display:none!important}
+.dark .eyebrow{color:var(--dawn-hi)}
+.h2{font-size:clamp(2.5rem,10.5vw,4.75rem)}
+.dawn{color:var(--dawn)} .dark .dawn{color:var(--dawn-hi)}
+.soft{color:var(--ink-soft)} .dark .soft{color:var(--mist)}
+.small{font-size:.9rem}
+
+/* כפתורים */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.75rem;padding:.9rem 2rem;border-radius:999px;border:0;cursor:pointer;font-family:var(--display);font-weight:700;font-size:1.15rem;line-height:1.2;text-decoration:none;background:var(--dawn-hi);color:#1a1408;box-shadow:0 18px 40px -18px rgba(232,184,102,.75);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s}
+.btn:hover{transform:translateY(-2px);background:#f0c477;box-shadow:0 24px 44px -18px rgba(232,184,102,.9)}
+.btn:active{transform:translateY(0)}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.btn--night{background:var(--night);color:#fff;box-shadow:0 18px 40px -20px rgba(31,43,69,.8)}
+.btn--night:hover{background:var(--night-2);box-shadow:0 24px 44px -20px rgba(31,43,69,.9)}
+.btn--block{display:flex;width:100%}
+.cta{margin-top:clamp(2.5rem,7vw,3.5rem)}
+.cta p{margin-top:.9rem;font-size:.92rem}
+@media (max-width:560px){.cta .btn{display:flex;width:100%}}
+
+/* כניסה בגלילה */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+/* ---------- פתיחה ---------- */
+.hero{position:relative;min-height:max(100svh,42rem);background:var(--deep);color:#fff;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero__img{position:absolute;inset:auto 0 0 0;height:70%;z-index:-2}
+.hero__img::after{content:"";position:absolute;inset:0;background:#16233f;mix-blend-mode:multiply;opacity:.42}
+.hero__img img{width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:saturate(.88) contrast(1.06);animation:settle 2.6s var(--ease) both}
+@keyframes settle{from{transform:scale(1.09)}to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(180deg,var(--deep) 0%,var(--deep) 30.5%,rgba(14,21,37,.86) 36%,rgba(20,30,52,.42) 45%,rgba(31,43,69,.06) 55%,rgba(14,21,37,0) 62%,rgba(14,21,37,.74) 84%,var(--deep) 99%)}
+.hero::after{content:"";position:absolute;inset:0 0 55% 0;z-index:-1;pointer-events:none;opacity:.8;background:
+  radial-gradient(1.4px 1.4px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 27% 62%,#dfe6f5 50%,transparent 51%),
+  radial-gradient(1.6px 1.6px at 41% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 58% 38%,#cfd8ee 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 72% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 55%,#dfe6f5 50%,transparent 51%),
+  radial-gradient(1.3px 1.3px at 93% 26%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 78%,#cfd8ee 50%,transparent 51%),
+  radial-gradient(1px 1px at 49% 82%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 66% 70%,#dfe6f5 50%,transparent 51%)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:max(1rem,env(safe-area-inset-top)) var(--gutter) 0;min-height:4rem}
+.brand{font-family:var(--display);font-weight:900;font-size:1.1rem;letter-spacing:.01em;text-decoration:none}
+.top__link{font-weight:700;font-size:.9rem;text-decoration:none;padding:.5rem 1rem;border:1px solid rgba(255,255,255,.28);border-radius:999px;backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+.top__link:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
+.hero__head{padding:clamp(1.6rem,6vh,3.5rem) var(--gutter) 0}
+.hero h1{font-size:clamp(2.85rem,13.2vw,4.6rem);line-height:.98;letter-spacing:-.025em}
+.hero h1 span{display:block}
+.hero h1{font-size:clamp(2.6rem,11.6vw,4.2rem)}
+.hero h1 .l2{color:var(--dawn-hi);font-size:.56em;line-height:1.14;letter-spacing:-.01em;font-weight:700;margin-top:.9rem;max-width:17ch}
+@media (min-width:900px){.hero h1{font-size:clamp(3.4rem,5.4vw,5.4rem)!important}}
+.hero h1 span{animation:rise 1.1s var(--ease) both}
+.hero h1 .l2{animation-delay:.18s}
+.hero .eyebrow{animation:rise 1s var(--ease) both}
+@keyframes rise{from{transform:translateY(22px)}to{transform:none}}
+.hero__foot{margin-top:auto;padding:0 var(--gutter) max(1.6rem,env(safe-area-inset-bottom));animation:rise 1.2s .45s var(--ease) both}
+.hero__sub{font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,5.4vw,1.6rem);line-height:1.3;max-width:20ch;text-shadow:0 2px 24px rgba(8,12,22,.75)}
+.watch{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.3rem;font-weight:700;font-size:1rem;text-decoration:none;color:#fff}
+.watch i{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--dawn-hi);color:#1a1408;flex:none;position:relative}
+.watch i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(232,184,102,.6);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.3);opacity:0}}
+.watch svg{width:1.05rem;height:1.05rem;margin-inline-start:2px}
+.watch small{display:block;font-weight:400;font-size:.85rem;color:var(--mist)}
+
+@media (min-width:900px){
+  .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:auto 1fr auto;column-gap:2rem}
+  .top{grid-column:1/-1}
+  .hero__img{inset:0 auto 0 0;width:50%;height:100%}
+  .hero__img img{object-position:50% 100%}
+  .hero::before{background:linear-gradient(270deg,var(--deep) 0%,var(--deep) 50.5%,rgba(14,21,37,.78) 58%,rgba(14,21,37,.25) 70%,rgba(14,21,37,0) 82%),linear-gradient(180deg,rgba(14,21,37,.75) 0%,rgba(14,21,37,0) 30%,rgba(14,21,37,0) 78%,var(--deep) 100%)}
+  .hero::after{inset:0 0 40% 45%}
+  .hero__head{grid-column:1;align-self:end;padding-top:0}
+  .hero h1{font-size:clamp(4rem,6.6vw,6.75rem)}
+  .hero__foot{grid-column:1;margin-top:2.2rem;padding-bottom:clamp(3rem,9vh,6rem)}
+  .hero__sub{font-size:1.75rem;max-width:24ch}
+}
+
+/* ---------- סרטון ---------- */
+.video{background:var(--deep);color:#eef0f5;padding-block:clamp(2rem,6vw,4rem) clamp(5rem,13vw,8rem)}
+.video__h{font-size:clamp(2.1rem,9vw,3.6rem);max-width:16ch}
+.video__label{font-size:clamp(1.1rem,4.6vw,1.35rem);line-height:1.4;max-width:26ch;margin:1rem 0 1.6rem;color:var(--mist)}
+.video{padding-bottom:clamp(3rem,9vw,5rem)!important}
+.frame{position:relative;aspect-ratio:var(--ar,16/9);border-radius:20px;overflow:hidden;background:#0a0f1b;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 90px -40px rgba(0,0,0,.9),0 0 120px -30px rgba(232,184,102,.28)}
+.frame img,.frame video,.frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.frame__play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:#fff;font:inherit;background:linear-gradient(180deg,rgba(14,21,37,.25),rgba(14,21,37,.7))}
+.frame__play b{display:grid;place-items:center;width:clamp(4.5rem,18vw,6.5rem);aspect-ratio:1;border-radius:50%;background:var(--dawn-hi);color:#1a1408;position:relative;transition:transform .3s var(--ease)}
+.frame__play:hover b{transform:scale(1.07)}
+.frame__play b::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1.5px solid rgba(232,184,102,.65);animation:ring 2.4s ease-out infinite}
+.frame__play svg{width:38%;margin-inline-start:6%}
+.frame__meta{position:absolute;inset:auto 1rem 1rem 1rem;display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:700;pointer-events:none}
+.frame__meta span{background:rgba(10,15,27,.7);backdrop-filter:blur(6px);padding:.3rem .7rem;border-radius:999px}
+.frame__soon{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:1.5rem;background:rgba(10,15,27,.88);font-family:var(--display);font-weight:700;font-size:1.2rem}
+.frame.is-soon .frame__soon{display:grid}
+.frame__sound{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:.9rem 0 0;border:0;background:transparent;cursor:pointer;font:inherit;color:#1a1408}
+.frame__sound span{display:inline-flex;align-items:center;gap:.5rem;background:var(--dawn-hi);font-weight:800;font-size:1rem;padding:.6rem 1.15rem;border-radius:999px;box-shadow:0 10px 30px -8px rgba(0,0,0,.7)}
+.frame__sound svg{width:.85rem;height:.85rem}
+@media (min-width:900px){.video .wrap{max-width:60rem}}
+
+/* ---------- מתאים לך אם ---------- */
+.signs{margin-top:clamp(2rem,6vw,3.5rem);counter-reset:s}
+.signs li{counter-increment:s;display:grid;grid-template-columns:3.2rem 1fr;align-items:baseline;gap:.4rem;padding-block:1.35rem;border-top:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,5.6vw,1.9rem);line-height:1.22}
+.signs li:last-child{border-bottom:1px solid var(--line)}
+.signs li::before{content:"0" counter(s);font-weight:900;font-size:.95rem;color:var(--dawn);letter-spacing:.04em}
+
+/* ---------- הוכחות ---------- */
+.case{margin-top:clamp(3rem,9vw,5rem)}
+.who{display:inline-block;font-weight:700;font-size:.85rem;padding:.25rem .8rem;border-radius:999px;border:1px solid rgba(232,184,102,.5);color:var(--dawn-hi)}
+.big{display:flex;align-items:center;gap:.18em;font-family:var(--display);font-weight:900;font-size:clamp(5.5rem,31vw,13rem);line-height:.9;letter-spacing:-.04em;margin-top:1.2rem}
+.big .from{color:rgba(255,255,255,.28)}
+.big .to{color:var(--dawn-hi)}
+.big svg{width:.42em;height:.42em;color:rgba(255,255,255,.4);flex:none}
+.big--sm{font-size:clamp(3.6rem,19vw,8rem)}
+.cap{margin-top:.7rem;font-size:1.05rem;color:var(--mist);max-width:28ch}
+.cap b{color:#fff}
+.pair{display:grid;gap:clamp(2.5rem,7vw,4rem)}
+@media (min-width:860px){.pair{grid-template-columns:1fr 1fr;align-items:end}}
+.said{margin-top:2rem;font-size:1.05rem;color:var(--mist);border-inline-start:2px solid rgba(255,255,255,.2);padding-inline-start:1rem}
+.turn{margin-top:1.4rem}
+.turn .was{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,6.4vw,2.4rem);line-height:1.2;color:rgba(255,255,255,.34);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(232,184,102,.7)}
+.turn .now{font-family:var(--display);font-weight:900;font-size:clamp(2.3rem,10.5vw,4.4rem);line-height:1.04;letter-spacing:-.02em;margin-top:.6rem;color:#fff}
+.rule{height:1px;background:var(--line-d);margin-block:clamp(3.5rem,10vw,6rem)}
+.quotes{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 1rem;margin-inline:calc(var(--gutter)*-1);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.quotes::-webkit-scrollbar{display:none}
+.quotes figure{flex:0 0 min(82%,24rem);scroll-snap-align:center;display:flex;flex-direction:column;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-top:2px solid var(--dawn-hi);border-radius:4px 4px 18px 18px;padding:1.4rem 1.3rem 1.2rem;min-height:15rem}
+.quotes blockquote{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,5.6vw,1.6rem);line-height:1.35;color:#fff}
+.quotes figcaption{margin-top:auto;padding-top:1.1rem;font-size:.88rem;color:var(--mist)}
+@media (min-width:1000px){.quotes{overflow:visible;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-inline:0;padding-inline:0}.quotes blockquote{font-size:1.25rem}}
+.swipe{display:flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:700;color:var(--dawn-hi);margin-top:.6rem}
+.swipe svg{width:1rem;height:1rem}
+@media (min-width:1000px){.swipe{display:none}}
+.note{margin-top:1.6rem;font-size:.92rem;color:#d5dae5;max-width:44ch}
+.wall-sub{color:var(--mist);margin:-.8rem 0 1.6rem;font-size:1rem}
+.feat{background:var(--paper);color:var(--ink);border-radius:22px 22px 22px 6px;padding:1.4rem 1.3rem 1.1rem;max-width:34rem;margin-bottom:1.1rem}
+.feat blockquote p{font-size:1.08rem;line-height:1.55;font-weight:500}
+.feat blockquote p+p{margin-top:.7rem}
+.feat mark{background:linear-gradient(transparent 55%,rgba(232,184,102,.6) 55%);color:inherit;font-weight:700;font-size:1.18rem}
+.feat figcaption{margin-top:1rem;padding-top:.8rem;border-top:1px solid rgba(31,43,69,.14);font-size:.84rem;color:var(--ink-soft)}
+.wall{display:grid;gap:.9rem;max-width:34rem}
+.wall img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:#15171b}
+.more{margin-top:1.1rem}
+.more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.3rem;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;font-family:var(--display);font-weight:700;font-size:1.05rem;color:#fff}
+.more summary::-webkit-details-marker{display:none}
+.more summary svg{width:1em;height:1em;transform:rotate(-90deg);transition:transform .25s}
+.more[open] summary svg{transform:rotate(90deg)}
+.more[open] summary{margin-bottom:1.1rem}
+@media (min-width:900px){.feat{max-width:44rem}.wall{max-width:none;display:block;columns:3;column-gap:1rem}.wall picture{display:block;break-inside:avoid;margin-bottom:1rem}}
+.msgs-title{font-size:clamp(1.5rem,6.4vw,2.2rem);margin:clamp(3.5rem,10vw,5.5rem) 0 1.6rem}
+.msgs{display:grid;gap:.9rem;max-width:34rem}
+.msg{background:var(--paper);color:var(--ink);padding:1rem 1.15rem .8rem;border-radius:20px 20px 20px 5px;font-size:1.08rem;line-height:1.5;font-weight:500;width:fit-content;max-width:92%}
+.msg:nth-child(even){margin-inline-start:auto;border-radius:20px 20px 5px 20px;background:var(--dawn-soft)}
+.msg small{display:block;margin-top:.45rem;font-size:.76rem;font-weight:400;color:var(--ink-soft)}
+
+/* ---------- למה אני ---------- */
+.story__grid{display:grid;gap:clamp(1.8rem,5vw,4rem);margin-top:clamp(2rem,6vw,3.5rem)}
+.story__grid p{font-size:clamp(1.2rem,5vw,1.5rem);line-height:1.55}
+.ph{position:relative;border-radius:18px;overflow:hidden;background:var(--sand);aspect-ratio:4/5}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;inset:auto 0 0 0;padding:2.2rem 1rem .8rem;font-size:.8rem;font-weight:700;color:#fff;background:linear-gradient(180deg,transparent,rgba(14,21,37,.75))}
+@media (max-width:759px){.ph--bleed{margin-inline:calc(var(--gutter)*-1);border-radius:0}}
+@media (min-width:760px){.story__grid{grid-template-columns:.85fr 1.15fr;align-items:center}.story__grid.flip{grid-template-columns:1.15fr .85fr}.story__grid.flip .ph{order:2}}
+.dream{background:var(--deep);color:#fff;min-height:min(92svh,52rem);display:grid;align-items:center;padding-block:clamp(5rem,14vw,8rem);position:relative;overflow:hidden}
+.dream::before{content:"";position:absolute;inset:-20% -20% auto -20%;height:70%;background:radial-gradient(closest-side,rgba(42,56,88,.9),transparent);pointer-events:none}
+.dream .wrap{position:relative}
+.dream__tag{font-weight:700;font-size:.9rem;color:var(--dawn-hi);letter-spacing:.02em}
+.dream blockquote{font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,7.6vw,3.2rem);line-height:1.22;margin-top:1.2rem;max-width:20ch}
+.dream blockquote em{font-style:normal;color:rgba(255,255,255,.45)}
+.dream__pull{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,11vw,5rem);line-height:1;letter-spacing:-.025em;margin-top:clamp(3rem,9vw,5rem);max-width:13ch}
+.dream__pull span{display:block}
+.dream__pull .l2{color:var(--dawn-hi)}
+
+/* ---------- צעדים ---------- */
+.steps{margin-top:clamp(2.5rem,7vw,4rem);display:grid;gap:clamp(3rem,9vw,4.5rem)}
+.step{display:grid;gap:.4rem}
+.step__n{font-family:var(--display);font-weight:900;font-size:clamp(4.5rem,20vw,7rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--dawn);letter-spacing:-.04em}
+.step h3{font-size:clamp(1.65rem,7vw,2.4rem);margin-top:.9rem}
+.step > p{margin-top:.6rem;color:var(--ink-soft);font-size:1.1rem}
+@media (min-width:760px){.step{grid-template-columns:9rem 1fr;column-gap:2rem}.step__n{grid-row:1/9}.step h3{margin-top:0}}
+.ticks{margin-top:1.2rem;display:grid;gap:.9rem}
+.ticks li{display:grid;grid-template-columns:1.6rem 1fr;gap:.7rem;font-size:1.12rem;line-height:1.45;font-weight:500}
+.ticks svg{width:1.35rem;height:1.35rem;color:var(--dawn);margin-top:.15rem}
+.say{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,5.6vw,1.75rem);line-height:1.3;color:var(--night);margin-top:.8rem}
+.facts{margin-top:1.6rem;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.facts li{padding:1.2rem .2rem 1.2rem 1rem;border-bottom:1px solid var(--line);font-size:.98rem;line-height:1.4;color:var(--ink-soft)}
+.facts li:nth-child(odd){border-inline-end:1px solid var(--line)}
+.facts li:nth-child(even){padding-inline-start:1rem}
+.facts b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(2rem,9vw,2.9rem);line-height:1;color:var(--ink);margin-bottom:.4rem;letter-spacing:-.02em}
+.fine{margin-top:2rem;font-size:.95rem;color:var(--ink-soft);max-width:44ch}
+
+/* ---------- טופס ---------- */
+.book{background:var(--deep);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.book::before{content:"";position:absolute;inset:auto -30% -45% -30%;height:90%;z-index:-1;background:radial-gradient(closest-side,rgba(201,138,43,.32),rgba(201,138,43,.08) 55%,transparent)}
+.book h2{font-size:clamp(2.7rem,11.5vw,5rem)}
+.book .dawn,.book .eyebrow{color:var(--dawn-hi)}
+.book__lead{margin-top:1.1rem;font-size:1.15rem;color:var(--mist);max-width:30ch}
+.book__grid{display:grid;gap:clamp(2rem,6vw,4rem)}
+@media (min-width:900px){.book__grid{grid-template-columns:1fr 26rem;align-items:center}}
+.form{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(1.4rem,5vw,2.2rem);box-shadow:0 50px 90px -40px rgba(0,0,0,.85)}
+.field{display:block;margin-bottom:1rem}
+.field span{display:block;font-weight:700;font-size:.92rem;margin-bottom:.35rem}
+.field input{width:100%;min-height:3.5rem;padding:.7rem 1rem;font:inherit;font-size:1.1rem;color:var(--ink);background:#fff;border:1.5px solid rgba(29,28,26,.22);border-radius:14px;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.field input:focus{outline:0;border-color:var(--night);box-shadow:0 0 0 4px rgba(31,43,69,.14)}
+.field input.bad{border-color:#b3261e;box-shadow:0 0 0 4px rgba(179,38,30,.12)}
+.field input[dir=ltr]{text-align:right}
+.check{display:flex;gap:.65rem;align-items:flex-start;font-size:.95rem;margin:.3rem 0 1.3rem;cursor:pointer}
+.check input{width:1.25rem;height:1.25rem;margin-top:.2rem;accent-color:var(--night);flex:none}
+.check input.bad{outline:2px solid #b3261e;outline-offset:2px}
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.form .btn{font-size:1.18rem;min-height:4rem}
+.form .btn[disabled]{opacity:.65;cursor:progress;transform:none}
+.form__err{display:none;margin-top:.9rem;font-size:.95rem;font-weight:700;color:#b3261e}
+.form__err.on{display:block}
+.form__fine{margin-top:1rem;font-size:.8rem;color:var(--ink-soft);text-align:center}
+.form__fine a{text-underline-offset:2px}
+.done{display:none;text-align:center;padding-block:1rem}
+.done.on{display:block;animation:rise .7s var(--ease) both}
+.done i{display:grid;place-items:center;width:4rem;height:4rem;border-radius:50%;background:var(--night);color:var(--dawn-hi);margin:0 auto 1.1rem}
+.done svg{width:1.9rem;height:1.9rem}
+.done h3{font-size:1.9rem}
+.done p{margin:.6rem 0 1.4rem;color:var(--ink-soft)}
+
+/* ---------- לא מתאים, שאלות ---------- */
+.nots{margin-top:clamp(1.8rem,5vw,3rem)}
+.nots li{display:grid;grid-template-columns:2.6rem 1fr;gap:.9rem;align-items:start;padding-block:1.7rem;border-top:1px solid var(--line)}
+.nots b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,6vw,2rem);line-height:1.2;color:var(--ink)}
+.nots small{display:block;margin-top:.5rem;font-size:1.08rem;line-height:1.5;color:var(--ink-soft)}
+.nots i{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--night);color:var(--dawn-hi)}
+.nots li:last-child{border-bottom:1px solid var(--line)}
+.nots svg{width:1.25rem;height:1.25rem}
+.faq{margin-top:clamp(1.8rem,5vw,3rem)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:4.5rem;padding-block:1rem;cursor:pointer;list-style:none;font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,5vw,1.45rem);line-height:1.25}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:1.5rem;height:1.5rem;color:var(--dawn);flex:none;transition:transform .3s var(--ease)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq p{padding-bottom:1.5rem;color:var(--ink-soft);font-size:1.1rem;max-width:40ch}
+
+/* ---------- סגירה ---------- */
+.close{position:relative;background:var(--deep);color:#fff;min-height:max(112svh,46rem);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.close__img{position:absolute;inset:0 0 auto 0;height:62%;z-index:-2}
+.close__img img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.close::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,21,37,.45) 0%,rgba(14,21,37,.1) 22%,rgba(14,21,37,.55) 44%,var(--deep) 61%)}
+.close .wrap{width:100%;padding-block:5rem clamp(3rem,10vw,5rem)}
+.close h2{font-size:clamp(2.5rem,10.5vw,5rem);max-width:12ch}
+@media (min-width:900px){.close{min-height:100svh;align-items:center}.close__img{inset:0 auto 0 0;width:50%;height:100%}.close::before{background:linear-gradient(270deg,var(--deep) 50.5%,rgba(14,21,37,.7) 60%,rgba(14,21,37,.1) 85%)}.close .wrap{max-width:none;width:50%;margin:0;padding-inline:6vw 2rem}.close h2{max-width:14ch;font-size:clamp(3rem,4.6vw,4.6rem)}}
+.close p{margin-top:1.2rem;font-size:1.15rem;color:#dfe3ec;max-width:32ch}
+.foot{background:var(--deep);color:var(--mist);border-top:1px solid var(--line-d);padding:1.6rem var(--gutter) calc(1.6rem + env(safe-area-inset-bottom));text-align:center;font-size:.82rem}
+.foot a{text-underline-offset:2px}
+@media (max-width:899px){.foot{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}}
+
+/* ---------- כפתור צף בנייד ---------- */
+.dock{position:fixed;inset:auto 0 0 0;z-index:30;padding:.7rem var(--gutter) calc(.7rem + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(14,21,37,0),rgba(14,21,37,.92) 38%);transform:translateY(110%);transition:transform .45s var(--ease);pointer-events:none}
+.dock.on{transform:none;pointer-events:auto}
+.dock .btn{min-height:3.4rem;font-size:1.08rem}
+@media (min-width:900px){.dock{display:none}}
+
+/* מצב בדיקה: ?review=1 מסמן מה עוד מחכה לאישור */
+.review [data-pending]{outline:2px dashed #ff6b5a;outline-offset:6px;position:relative}
+.review [data-pending]::after{content:"ממתין לאישור רון: " attr(data-pending);position:absolute;inset:-1.9rem auto auto 0;background:#ff6b5a;color:#fff;font:700 .72rem/1.4 var(--body);padding:.15rem .5rem;border-radius:6px;white-space:nowrap;z-index:5}
+
+/* --- 4.12: בלוק ההצעה, טפסים חוזרים, סיפור --- */
+.offer{background:var(--sand);padding-block:clamp(3rem,10vw,5rem)}
+.offer h2{font-size:clamp(2rem,8.6vw,3.4rem);line-height:1.1}
+@media (min-width:900px){.offer .wrap{max-width:52rem}.offer h2{font-size:3.2rem}}
+.offer__get{margin-top:1.6rem;font-family:var(--display);font-weight:700;font-size:1.2rem}
+.offer .ticks{margin-top:1.6rem}
+.offer .ticks b{font-weight:700}
+.offer__line{margin-top:1.6rem;font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,5.4vw,1.6rem);line-height:1.3;max-width:24ch}
+.offer .fine{margin-top:.9rem}
+.offer .cta{margin-top:1.8rem}
+.slot{margin-top:clamp(2.5rem,8vw,4rem);max-width:26rem}
+.slot__t{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,6vw,1.8rem);line-height:1.2;margin-bottom:.4rem}
+.slot__s{font-size:1rem;margin-bottom:1.2rem;opacity:.8}
+.yes{margin-top:clamp(3.5rem,10vw,5.5rem)}
+.tale{margin-top:2.2rem;padding:1.5rem 1.3rem;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line-d);max-width:38rem}
+.tale h3{font-size:1.35rem;margin-bottom:1rem;color:var(--dawn-hi)}
+.tale p{font-size:1.1rem;line-height:1.55;margin-top:.8rem}
+.tale q,.tale .q{font-family:var(--display);font-weight:700;quotes:none}
+.tale__hedge{margin-top:1.3rem!important;padding-top:1.2rem;border-top:1px solid var(--line-d);color:var(--mist)}
+.tale__hedge b{color:#fff;display:block;font-family:var(--display);font-size:1.25rem;margin-bottom:.3rem}
+
+/* --- 4.12 (ג): פתיחה קצרה, בלי תמונה, הסרטון במסך הראשון --- */
+.hero{display:block;min-height:0;padding-bottom:clamp(2.6rem,8vw,4.5rem);background:radial-gradient(130% 55% at 50% 100%,rgba(201,138,43,.30),rgba(201,138,43,.07) 48%,transparent 72%),linear-gradient(180deg,#0a0f1d 0%,var(--deep) 55%,#18243f 100%)}
+.hero::before{display:none}
+.hero::after{inset:0 0 45% 0}
+.hero__head{padding-top:clamp(1.1rem,3.5vh,2.4rem)}
+.hero__qs{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.5rem;font-size:1.08rem;line-height:1.4;font-weight:500;animation:rise 1.1s var(--ease) .28s both}
+.hero__qs li{padding-inline-start:.85rem;border-inline-start:2px solid var(--dawn-hi)}
+.hero__offer{margin-top:1.1rem;font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.4;color:var(--dawn-hi);animation:rise 1.1s var(--ease) .38s both}
+.hero__later{display:none;text-align:center;margin-top:1rem;font-size:1.02rem;opacity:.9}
+.hero__video.is-wait .hero__later{display:block}
+.hero__video.is-wait .hero__form{display:none}
+.hero__form.is-in{animation:rise .7s var(--ease) both}
+.lead .s2,.lead.is-2 .s1{display:none}
+.lead.is-2 .s2{display:block}
+.form__step{text-align:center;font-size:.85rem;opacity:.7;margin:.2rem 0 .6rem}
+.hero__skip{display:block;text-align:center;margin-top:.8rem;font-size:.98rem;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+@media (min-width:900px){.hero__qs{font-size:1.2rem}.hero__offer{font-size:1.2rem}}
+.hero__kicker{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--dawn-hi);margin-bottom:.8rem;animation:rise 1s var(--ease) both}
+.hero h1{font-size:clamp(2.4rem,10.6vw,4rem);line-height:1.04}
+.hero h1 span{text-wrap:balance}
+.hero h1 .l2{font-size:.56em;font-weight:700;line-height:1.2;margin-top:.7rem!important;letter-spacing:inherit;margin-top:0;max-width:none}
+.hero__video{padding:clamp(1.5rem,5vw,2.4rem) var(--gutter) 0;max-width:62rem;margin-inline:auto;animation:rise 1.2s .3s var(--ease) both}
+.hero__bar{display:flex;align-items:center;justify-content:center;gap:.55rem;font-family:var(--display);font-weight:700;font-size:1rem;color:#1a1408;background:var(--dawn-hi);border-radius:16px 16px 0 0;padding:.6rem 1rem}
+.hero__bar svg{width:.85rem;height:.85rem}
+.hero__bar+.frame{border-top-left-radius:0;border-top-right-radius:0}
+.hero__form{margin:clamp(1.8rem,6vw,2.6rem) auto 0;max-width:26rem}
+.hero__form .form{opacity:1;transform:none}
+.hero__cta{margin-top:1.4rem;text-align:center}
+.hero__cta .btn{width:100%;max-width:26rem}
+.hero__cta p{margin-top:.8rem;font-size:.92rem;color:var(--mist)}
+.video{padding-top:clamp(3rem,9vw,5rem)!important}
+@media (min-width:900px){
+  .hero{display:block}
+  .hero::after{inset:0 0 45% 0}
+  .hero__head{text-align:center;max-width:62rem;margin-inline:auto;padding-top:1.5rem}
+  .hero h1{font-size:clamp(3.2rem,5vw,4.8rem)!important}
+  .hero__video{max-width:52rem}
+  .hero__form{text-align:center}.hero__form .form{text-align:start}
+}
+
+/* --- ינואר: תוספות על עיצוב /sicha --- */
+.draftbar{background:#c0392b;color:#fff;text-align:center;font-weight:700;font-size:.85rem;line-height:1.4;padding:.45rem 1rem}
+.hero__pill{display:inline-block;animation:rise 1.1s var(--ease) .2s both;margin-bottom:1.1rem;padding:.45rem .95rem;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:var(--mist);font-size:.98rem;line-height:1.45;max-width:36ch}
+.hero__sub{margin-top:1.2rem;font-size:clamp(1.15rem,4.6vw,1.4rem);line-height:1.45;color:#fff;max-width:26ch}
+.hero h1 .l2{max-width:24ch}
+.hero h1 .jan-t em{font-style:normal;color:var(--dawn-hi)}
+#proof{padding-block:clamp(2.5rem,7vw,4rem)}
+#proof .jcar{margin-top:0}
+.jcar__track{align-items:stretch}
+.jcar__slide{height:clamp(300px,52vw,380px);display:grid;place-items:center;padding:.6rem;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:#15171b}
+.jcar__slide img{width:auto;height:auto;max-width:100%;max-height:100%;border:0;border-radius:10px}
+.jcar{position:relative;margin-top:2rem}
+.jcar__track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem .25rem 1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start;outline:0}
+.jcar__track::-webkit-scrollbar{display:none}
+.jcar__slide{flex:0 0 84%;scroll-snap-align:start;margin:0}
+.jcar__slide img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:#15171b}
+@media(min-width:700px){.jcar__slide{flex-basis:46%}}
+@media(min-width:1000px){.jcar__slide{flex-basis:31.5%}}
+.jcar__nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.6rem}
+.jcar__arrow{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;cursor:pointer}
+.jcar__arrow[disabled]{opacity:.35;cursor:default}
+.jcar__arrow svg{width:1.3rem;height:1.3rem}
+.jcar__dots{display:flex;gap:.45rem}
+.jcar__dots button{width:.55rem;height:.55rem;border-radius:999px;border:0;padding:0;cursor:pointer;background:rgba(255,255,255,.28);transition:width .25s,background .25s}
+.jcar__dots button[aria-selected=true]{width:1.5rem;background:var(--dawn-hi)}
+.community{background:var(--night);color:#fff;text-align:center;padding-block:clamp(2.4rem,7vw,3.4rem)}
+.community p{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,6vw,2.2rem)}
+.community b{color:var(--dawn-hi);font-weight:900;font-size:1.5em}
+.lead-p{font-size:clamp(1.18rem,4.6vw,1.45rem);line-height:1.65}
+.promise{margin-top:1.4rem;font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,6.4vw,2.4rem);line-height:1.2;color:var(--night)}
+.offer .ticks li{font-size:clamp(1.15rem,4.4vw,1.35rem)}
+.fit h3{font-family:var(--display);font-size:1.5rem;margin-top:2rem}
+.fit .fine{margin-top:1.6rem}
+.book h2.jan-h{font-size:clamp(1.9rem,7vw,3.1rem);line-height:1.15}
+
+/* --- 29.12 לילה: שלד לפי הערות רון --- */
+.pain__lines{list-style:none;margin:clamp(1.6rem,5vw,2.4rem) 0 0;padding:0;display:grid;gap:1.1rem}
+.pain__lines li{padding-inline-start:1.1rem;border-inline-start:3px solid var(--dawn);font-size:clamp(1.2rem,4.8vw,1.5rem);line-height:1.5;color:var(--ink-soft)}
+.pain__lines li:nth-child(3),.pain__lines li:last-child{font-family:var(--display);font-weight:700;color:var(--ink)}
+.pain__end{margin-top:1.4rem;font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,5vw,1.6rem);color:var(--dawn)}
+.pain__punch{margin-top:clamp(2rem,6vw,3rem);font-family:var(--display);font-weight:900;font-size:clamp(2.1rem,9vw,3.2rem);line-height:1.18;color:var(--ink)}
+
+@media (min-width:900px){.quotes--3{grid-template-columns:repeat(3,1fr)}}
+.fitlist{list-style:none;margin:clamp(1.6rem,5vw,2.6rem) 0 0;padding:0}
+.fitlist li{display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;align-items:baseline;padding-block:1.2rem;border-top:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,5.2vw,1.8rem);line-height:1.25}
+.fitlist li:last-child{border-bottom:1px solid var(--line)}
+.fitlist svg{width:1.5rem;height:1.5rem;transform:translateY(.2rem)}
+.fitlist--yes svg{color:var(--dawn)}
+.fitlist--no li{color:var(--ink-soft);font-weight:500;font-family:var(--body,inherit)}
+.fitlist--no svg{color:#9a948a}
+.fit__no{margin-top:clamp(3rem,8vw,4.5rem)}
+.offer__guar{margin-top:clamp(1.8rem,5vw,2.6rem);font-family:var(--display);font-weight:900;font-size:clamp(1.7rem,7vw,2.6rem);line-height:1.2;color:var(--night)}
+.about__quote{font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,6.6vw,2.6rem);line-height:1.22;color:var(--ink);padding-inline-start:1.1rem;border-inline-start:4px solid var(--dawn);max-width:32ch}
+.about .story__grid{margin-top:clamp(1.8rem,5vw,3rem)}
+.about__txt p{font-size:clamp(1.1rem,4.4vw,1.3rem);line-height:1.6;color:var(--ink-soft)}
+.about__txt p+p{margin-top:1rem}
+.about__me{font-family:var(--display);font-weight:700;color:var(--ink)!important;font-size:clamp(1.3rem,5.4vw,1.6rem)!important;line-height:1.35!important}
+.about__punch{margin-top:clamp(2rem,6vw,3rem);font-family:var(--display);font-weight:900;font-size:clamp(2rem,8.4vw,3.2rem);line-height:1.15;color:var(--night);max-width:22ch}
+
+.about__pts{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
+.about__pts li{display:grid;grid-template-columns:1.4rem 1fr;gap:.7rem;align-items:baseline;font-size:clamp(1.15rem,4.6vw,1.35rem);line-height:1.45}
+.about__pts svg{width:1.2rem;height:1.2rem;color:var(--dawn);transform:translateY(.15rem)}
+.about__pts b{font-family:var(--display);font-weight:700;font-size:1.1em}
+.slot-sec [class],.slot{}
+.slot-sec{outline:3px dashed rgba(192,57,43,.55);outline-offset:-10px}
+.slot-sec::before{content:"מקום שמור - התוכן יגיע מרון";position:absolute;top:14px;inset-inline-start:14px;background:#c0392b;color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .55rem;border-radius:6px;z-index:2}
+.jcar__slide--quote{display:flex;flex-direction:column;justify-content:center;text-align:start;border-top:2px solid var(--dawn-hi);padding:1.4rem 1.3rem 1.2rem;background:rgba(255,255,255,.055)}
+.jcar__slide--quote blockquote{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,5.2vw,1.55rem);line-height:1.35;color:#fff}
+.jcar__slide--quote figcaption{margin-top:auto;padding-top:1rem;font-size:.88rem;color:var(--mist)}
+.jcar__slide--quote.slot{outline:2px dashed rgba(192,57,43,.7);outline-offset:-6px}
+.cal iframe{width:100%;min-height:680px;border:0;margin-top:1rem;border-radius:16px;background:#fff}
+.done-msg{color:var(--ink-soft)}
+</style>
+<script>
+window.SICHA={
+  page:"jan-w",
+  preview:false,
+  // הסרטון של ינואר: ריק = "הסרטון עולה בקרוב". ימולא אחרי הצילום.
+  vsl:"",
+  vslAspect:"16/9",
+  // יומן "פגישת התאמה - חצי שעה בגוגל מיט" (7e4cf97e), נפתח אחרי הטופס
+  bookingEmbed:"https://www.mailflow.co.il/appointments/book/1eefdd5c-3796-429d-b90a-5b0d0a3624af/de7c8d41-ca39-4619-be06-e3880984fb44?appointmentTypeId=7e4cf97e-d019-482e-8a29-628896b57c52",
+  api:"https://ron-lead-jan.pages.dev/api/lead",
+  pixel:"2052524092097609",
+  local:/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
+};
+if(!SICHA.local&&!SICHA.preview){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',SICHA.pixel);fbq('track','PageView');}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">דילוג לתוכן</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+
+<!-- ============ פתיחה ============ -->
+<header class="hero">
+  <div class="top">
+    <a class="brand" href="#top" aria-label="רון לביא">רון לביא</a>
+    <a class="top__link" href="#book">לבחירת שעה ביומן</a>
+  </div>
+  <div class="hero__head" id="top">
+    <p class="hero__pill">מתעוררת לפני השעון המעורר והראש מתחיל לעבוד?</p>
+    <h1><span class="jan-t">לחזור <em>לישון רצוף</em>&nbsp;- תוך 30 יום.</span><span class="l2">החזר כספי מלא אם אין שיפור.</span></h1>
+  </div>
+  <div class="hero__video" id="video">
+    <p class="hero__bar"><svg><use href="#i-play"/></svg>לצפות בסרטון</p>
+    <div class="frame is-soon" id="frame" style="--d:.1s">
+      <!-- הסרטון של ינואר עוד לא צולם (צילום 30.12) -->
+      <button class="frame__play" type="button" id="play" aria-label="לנגן את הסרטון"><b><svg><use href="#i-play"/></svg></b></button>
+      <div class="frame__meta"><span>רון לביא</span><span>סרטון קצר</span></div>
+      <div class="frame__soon">הסרטון עולה ממש בקרוב.</div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ הוכחות ============ -->
+<section class="sec dark" id="proof">
+  <div class="wrap">
+    <div class="jcar" id="car">
+      <div class="jcar__track" tabindex="0" aria-label="צילומי מסך מלקוחות">
+        <figure class="jcar__slide"><img src="/jan-assets/proofs/p1.webp" width="900" height="270" alt="צילום מסך של הודעה על שעת היקיצה בבוקר" decoding="async"></figure>
+        <figure class="jcar__slide"><img src="/jan-assets/proofs/j1.webp" width="900" height="578" alt="צילום מסך של הודעה: ישן טוב יותר מאז השיחה" decoding="async"></figure>
+        <figure class="jcar__slide"><img src="/jan-assets/proofs/p2.webp" width="900" height="571" alt="צילום מסך של שאלה ותשובה על השינה" decoding="async"></figure>
+        <figure class="jcar__slide"><img src="/jan-assets/proofs/d1.webp" width="900" height="366" alt="צילום מסך: איך הלילות מאז שסיימנו? והבקרים? והתשובה" decoding="async"></figure>
+        <figure class="jcar__slide"><img src="/jan-assets/proofs/d2.webp" width="900" height="872" alt="צילום מסך של הודעת תודה בסוף הליווי" decoding="async"></figure>
+        <figure class="jcar__slide"><img src="/jan-assets/proofs/b1.webp" width="900" height="1085" alt="צילום מסך של הודעות: חייב לומר שיש שיפור, והודעת תודה" decoding="async"></figure>
+        <!-- כרטיס ציטוט (תבנית): להוציא מההערה, להעתיק ולהחליף טקסט -->
+        <!-- <figure class="jcar__slide jcar__slide--quote"><blockquote>״ציטוט״</blockquote><figcaption>מי אמר, בלי שם</figcaption></figure> -->
+      </div>
+      <div class="jcar__nav">
+        <button class="jcar__arrow jcar__prev" type="button" aria-label="הצילום הקודם"><svg><use href="#i-right"/></svg></button>
+        <div class="jcar__dots" role="tablist" aria-label="מעבר בין הצילומים"></div>
+        <button class="jcar__arrow jcar__next" type="button" aria-label="הצילום הבא"><svg><use href="#i-left"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ פתיחה: הבעיה (תבנית: שורות עם פס צד + שורת מחץ). הטקסט יגיע מרון ============ -->
+<section class="sec sand pain">
+  <div class="wrap narrow">
+    <h2 class="h2 rv">כמה זמן זה כבר ככה?</h2>
+    <ul class="pain__lines">
+      <li class="rv">את חוזרת הביתה מהעבודה חסרת אנרגיות, נזרקת על הספה. את סחוטה מהיום שעברת, אין לך כוח לכלום, כל מה שבא לך זה לראות טלוויזיה.</li>
+      <li class="rv">ואז כשסוף סוף מגיע הלילה הגוף שלך קורס. את עייפה כל כך, רק רוצה לישון הלילה עמוק ורציף בלי להתעורר.</li>
+      <li class="rv">04:00. את מתעוררת, קמה לשירותים.</li>
+      <li class="rv">ואת יודעת שמכאן אין דרך חזרה. היום התחיל והראש כבר רץ.</li>
+      <li class="rv">על העבודה? על המשפחה? המצב במדינה או סתם דאגות?</li>
+      <li class="rv">ניסית כבר מוזיקה מרגיעה לפני השינה, מדיטציות, שיטות ספירה, חליטות ותוספים. את מכירה הכל.</li>
+      <li class="rv">אבל זה לא עוזר.</li>
+    </ul>
+    <p class="pain__punch rv">כי יש משהו אחר שמעיר אותך, לא הגוף.</p>
+    <p class="pain__end rv">מה מעסיק אותך כשאת מתעוררת?</p>
+  </div>
+</section>
+
+<!-- ============ מי אני (תבנית: תמונה + שם + נקודות מודגשות + הבטחה). הטקסט יגיע מרון ============ -->
+<section class="sec paper about">
+  <div class="wrap">
+    <p class="about__quote rv">כחודשיים אחרי שהשתחררתי התחיל לחזור לי אותו סיוט. כמה פעמים בשבוע, במשך חודשים.</p>
+    <div class="story__grid">
+      <figure class="ph rv">
+        <picture><source srcset="/sicha-assets/img/ron-mountain.webp" type="image/webp"><img src="/sicha-assets/img/ron-mountain.jpg" alt="רון לביא" width="1100" height="1467" loading="lazy" decoding="async"></picture>
+      </figure>
+      <div class="about__txt">
+        <p class="about__me rv">שמי רון לביא. הייתי לוחם וחובש קרבי באגוז. השתחררתי ב-2024, אחרי שלוש שנים שרובן היו בזמן מלחמה.</p>
+        <p class="rv">נכנסתי לזה עמוק. קראתי ספרים, שמעתי פודקאסטים, הלכתי לסדנאות ולהכשרות.<br>הייתה לי שאלה אחת בראש: מה קורה לנו בראש כשאנחנו ישנים?</p>
+        <p class="about__me rv">ואז ריפאתי את הלילה שלי ומאז אני ישן כמו תינוק.</p>
+        <p class="rv">מאז העברתי סדנה ביפו, עשרות הרצאות, והקמתי את ״עקבות לילה״, קהילה של יותר מ-600 איש.<br>היום אני סטודנט לפסיכולוגיה באוניברסיטה הפתוחה, ואני עובד אחד על אחד עם אנשים שמכירים את הרגע הזה: ארבע לפנות בוקר, הגוף גמור, והראש כבר התחיל את היום.</p>
+        <p class="rv">עזרתי לעשרות אנשים עם הלילות שלהם, וגיליתי דבר אחד ברור -</p>
+      </div>
+    </div>
+    <p class="about__punch rv">כשהגוף עייף אבל המוח רץ, שום תוסף לא יעזור.</p>
+  </div>
+</section>
+
+<!-- ============ לפני ואחרי (מקום שמור, ריק עד שהתוכן מגיע) ============ -->
+<section class="sec dark" id="cases">
+  <div class="wrap">
+    <p class="eyebrow rv">לא אני אומר את זה</p>
+    <h2 class="h2 rv">לפני ואחרי,<br>במילים שלהם</h2>
+
+    <div class="case">
+      <span class="who rv">ב׳, לוחם משוחרר מאגוז</span>
+      <div class="pair">
+        <div class="rv">
+          <div class="big" aria-label="מארבעה סיוטים בשבוע לאפס"><span class="from">4</span><svg><use href="#i-left"/></svg><span class="to">0</span></div>
+          <p class="cap"><b>כשהוא הגיע אליי:</b> 4 סיוטים בשבוע.<br><b>אחרי חודש:</b> 0 סיוטים, ישן כמו תינוק.</p>
+        </div>
+        <div class="rv" style="--d:.12s">
+          <div class="big big--sm" aria-label="משלוש עד ארבע לעשר"><span class="from">3-4</span><svg><use href="#i-left"/></svg><span class="to">10</span></div>
+          <p class="cap"><b>הציון שהוא נותן ללילות שלו,</b> מתוך 10.</p>
+        </div>
+      </div>
+      <p class="said rv">לפני: ״לא ניסיתי כלום. הכחשתי פשוט.״</p>
+      <div class="tale rv">
+        <p>נפגשנו ארבע פעמים. אחרי שבוע וחצי הוא כתב לי: <span class="q">״כבר אחרי שבוע וחצי מרגיש שיפור.״</span></p>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="quotes quotes--3 rv">
+      <figure><blockquote>״מאז שדיברנו לא התעוררתי לפנות בוקר, אלא סביבות 6 - 6:30.״</blockquote><figcaption>אחרי השבוע הראשון</figcaption></figure>
+      <figure><blockquote>״לא הסתכלתי הלילה על השעון וישנתי טוב, לילה מלא.״</blockquote><figcaption>אחרי שיחה אחת</figcaption></figure>
+      <figure><blockquote>״ישן טוב יותר מאז השיחה, אני כן משייך את זה.״</blockquote><figcaption>מתוך ליווי</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ הליווי ============ -->
+<section class="offer" id="offer">
+  <div class="wrap narrow">
+    <h2 class="rv">מה מקבלים בחודש הזה?</h2>
+    <ul class="ticks">
+      <li class="rv"><svg><use href="#i-check"/></svg><span>ארבעה מפגשים של שעה, אחד על אחד בגוגל מיט, מהבית.</span></li>
+      <li class="rv"><svg><use href="#i-check"/></svg><span>בין המפגשים מספיקות כמה דקות בבוקר כדי לתעד, באפליקציה או בוואטסאפ.</span></li>
+      <li class="rv"><svg><use href="#i-check"/></svg><span>לפני כל מפגש אני עובר על מה שכתבת, כדי שנוכל להתחיל ישר ממה שחשוב.</span></li>
+      <li class="rv"><svg><use href="#i-check"/></svg><span>אם עולה שאלה בין המפגשים, אני זמין בוואטסאפ.</span></li>
+    </ul>
+    <p class="offer__guar rv">אחרי חודש לא ראינו שיפור? החזר מלא!</p>
+    <div class="cta rv"><a class="btn btn--night" href="#book">לבחירת שעה ביומן <svg><use href="#i-left"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ============ למי זה מתאים ============ -->
+<section class="sec paper fit">
+  <div class="wrap">
+    <h2 class="h2 rv">זה בשבילך אם</h2>
+    <ul class="fitlist fitlist--yes">
+      <li class="rv"><svg><use href="#i-check"/></svg><span>מתעוררת באמצע הלילה, הראש מתחיל לרוץ וקשה לחזור לישון.</span></li>
+      <li class="rv"><svg><use href="#i-check"/></svg><span>חוזרת מהעבודה ואין לך כוח, ומה שכבר ניסית עזר רק לזמן קצר או בכלל לא.</span></li>
+      <li class="rv"><svg><use href="#i-check"/></svg><span>סקרנית ונכונה לטפל בשורש של הדברים.</span></li>
+    </ul>
+    <h2 class="h2 rv fit__no">זה לא בשבילך אם</h2>
+    <ul class="fitlist fitlist--no">
+      <li class="rv"><svg><use href="#i-x"/></svg><span>הלילות האלה לא באמת מפריעים לך ביום.</span></li>
+      <li class="rv"><svg><use href="#i-x"/></svg><span>מה שמתאים לך כרגע זה טיפ קטן שאפשר לנסות פעם אחת.</span></li>
+      <li class="rv"><svg><use href="#i-x"/></svg><span>לא מתאים לך לדבר על מה שעובר לך בראש כשהשינה נקטעת.</span></li>
+    </ul>
+    <p class="fine rv">*הליווי אינו מחליף טיפול נפשי.</p>
+  </div>
+</section>
+
+<!-- ============ שאלות נפוצות ============ -->
+<section class="sec sand">
+  <div class="wrap narrow">
+    <div class="faq rv">
+      <details><summary>מה הקשר בין השינה שלי לחלומות?<svg><use href="#i-plus"/></svg></summary><p>כשהמוח עסוק ולחוץ כל היום, לא מספיק לכבות את האור ולעצום עיניים. הוא ממשיך לעבוד גם בלילה, וזה מה שמעיר אותך. החלומות הם הדרך הכי ישירה לראות על מה הוא עובד. כשמעבדים אותם ביום - הראש יכול לנוח בלילה.</p></details>
+      <details><summary>אני לא זוכרת חלומות. זה בעיה?<svg><use href="#i-plus"/></svg></summary><p>לא. גם משפט אחד בבוקר מספיק כדי להתחיל, וזה החלק הכי קל בתהליך.</p></details>
+      <details><summary>אין לי זמן וכוח לעוד משהו.<svg><use href="#i-plus"/></svg></summary><p>שעה בשבוע, מהבית, וכמה דקות בבוקר. את העבודה בין המפגשים אני עושה.</p></details>
+      <details><summary>זה לא פשוט הגיל?<svg><use href="#i-plus"/></svg></summary><p>יכול להיות שהגיל משפיע. אבל אם את מתעוררת והראש מתחיל לרוץ, יש שם משהו שאפשר לעבוד איתו, בכל גיל.</p></details>
+      <details><summary>מה קורה בפגישת ההתאמה?<svg><use href="#i-plus"/></svg></summary><p>חצי שעה בגוגל מיט. אני שואל כמה שאלות על הלילות שלך, ואנחנו בודקים ביחד אם זה מתאים לך. בלי התחייבות.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ טופס ============ -->
+<section class="sec book" id="book">
+  <div class="wrap book__grid">
+    <div>
+      <h2 class="jan-h rv">רוצה לבדוק אם זה מתאים לך?</h2>
+      <p class="book__lead rv">אחרי השארת הפרטים ייפתח יומן לבחירת שעה שנוחה לך. בחצי שעה בגוגל מיט נדבר על הלילות שלך ונראה אם הליווי מתאים לך, בלי התחייבות.</p>
+    </div>
+    <div class="form rv">
+      <form class="lead" novalidate>
+        <label class="field"><span>שם</span><input name="fname" type="text" autocomplete="given-name" required maxlength="60"></label>
+        <label class="field"><span>שם משפחה</span><input name="lname" type="text" autocomplete="family-name" required maxlength="60"></label>
+        <label class="field"><span>מספר פלאפון</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required maxlength="20" placeholder="050-0000000"></label>
+        <label class="field"><span>מייל</span><input name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required maxlength="254"></label>
+        <label class="check"><input name="consent" type="checkbox" required><span>אני מאשרת שליחת הודעות אישיות מרון</span></label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn--night btn--block" type="submit">לבחירת שעה ביומן</button>
+        <p class="form__err" role="alert"></p>
+        <p class="form__fine">הפרטים נשמרים אצלי בלבד. <a href="https://www.mailflow.co.il/api/public/privacy/728132e4-72e8-47cd-a62e-764b831aa155" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
+      </form>
+      <div class="done" tabindex="-1"><h3>עכשיו בוחרים שעה</h3><div class="cal"></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">רון לביא · <a href="https://www.mailflow.co.il/api/public/privacy/728132e4-72e8-47cd-a62e-764b831aa155" target="_blank" rel="noopener">פרטיות</a> · <a href="/negishut/">הצהרת נגישות</a></footer>
+<script>
+(function(){
+  var C=window.SICHA,d=document,$=function(s){return d.querySelector(s)};
+  /* כניסה בגלילה (כמו /sicha) */
+  var els=d.querySelectorAll('.rv');
+  if(/[?&]shot=1/.test(location.search)){els.forEach(function(el){el.classList.add('in')});d.querySelector('.hero').style.minHeight='0'}
+  else if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el)});
+    setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')})},1200);
+  }else els.forEach(function(el){el.classList.add('in')});
+
+  /* סרטון (כמו /sicha). ריק = "בקרוב" */
+  var frame=$('#frame'),play=$('#play');
+  frame.style.setProperty('--ar',C.vslAspect||'16/9');
+  function embed(u){var m;
+    if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/))return 'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0&playsinline=1';
+    if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return 'https://player.vimeo.com/video/'+m[1]+'?autoplay=1&title=0&byline=0&portrait=0';
+    return null}
+  play.addEventListener('click',function(){
+    if(!C.vsl){frame.classList.add('is-soon');return}
+    var src=embed(C.vsl),el;
+    if(src){el=d.createElement('iframe');el.src=src;el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title='הסרטון של רון'}
+    else{el=d.createElement('video');el.src=C.vsl;el.controls=true;el.autoplay=true;el.playsInline=true;el.setAttribute('playsinline','')}
+    frame.innerHTML='';frame.appendChild(el);
+    if(window.fbq)fbq('trackCustom','VSLPlay',{page:C.page});
+  });
+
+  /* קרוסלת ההוכחות */
+  var car=$('#car'),track=car.querySelector('.jcar__track'),slides=[].slice.call(track.children),dots=car.querySelector('.jcar__dots'),prev=car.querySelector('.jcar__prev'),next=car.querySelector('.jcar__next'),cur=0;
+  slides.forEach(function(s,i){var b=d.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','צילום '+(i+1)+' מתוך '+slides.length);b.addEventListener('click',function(){go(i)});dots.appendChild(b)});
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));var tr=track.getBoundingClientRect(),sr=slides[i].getBoundingClientRect();track.scrollBy({left:(sr.right-tr.right),behavior:'smooth'})}
+  function mark(){var tr=track.getBoundingClientRect(),best=0,bd=1e9;
+    slides.forEach(function(s,i){var r=s.getBoundingClientRect(),dist=Math.abs(r.right-tr.right);if(dist<bd){bd=dist;best=i}});
+    if(Math.abs(track.scrollWidth-track.clientWidth-Math.abs(track.scrollLeft))<4)best=slides.length-1;
+    cur=best;[].forEach.call(dots.children,function(b,i){b.setAttribute('aria-selected',i===cur?'true':'false')});
+    prev.disabled=cur===0;next.disabled=cur===slides.length-1}
+  prev.addEventListener('click',function(){go(cur-1)});next.addEventListener('click',function(){go(cur+1)});
+  track.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(cur+1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur-1)}});
+  var t;track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(mark,60)},{passive:true});addEventListener('resize',mark);mark();
+
+  /* טופס: שולח ל-/api/lead, ואז היומן נפתח בדף. בטיוטה ובכתובת מקומית לא שולח. */
+  var box=$('#book .form'),f=box.querySelector('form.lead'),err=f.querySelector('.form__err'),btn=f.querySelector('button[type=submit]'),done=box.querySelector('.done');
+  function mobileIL(v){var n=String(v).replace(/\D/g,'');return /^05\d{8}$/.test(n)||/^9725\d{8}$/.test(n)}
+  function bad(n,on){var el=f.elements[n];el.classList.toggle('bad',on);if(on)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');return on}
+  f.addEventListener('input',function(e){if(e.target.classList){e.target.classList.remove('bad');e.target.removeAttribute('aria-invalid')}});
+  function showCal(){
+    f.style.display='none';done.classList.add('on');
+    var c=done.querySelector('.cal');
+    if(C.bookingEmbed&&!c.firstChild){var fr=d.createElement('iframe');fr.src=C.bookingEmbed;fr.title='בחירת שעה ביומן';fr.loading='eager';c.appendChild(fr)}
+    else if(!C.bookingEmbed){c.innerHTML='<p class="done-msg">טיוטה: כאן ייפתח היומן לבחירת שעה.</p>'}
+    done.focus({preventScroll:true});box.scrollIntoView({block:'start',behavior:'smooth'});
+  }
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var F=f.elements,fn=F.fname.value.trim(),ln=F.lname.value.trim(),ph=F.phone.value.trim(),em=F.email.value.trim();
+    var e1=bad('fname',fn.length<2),e2=bad('lname',ln.length<2),e4=bad('phone',!mobileIL(ph)),e5=bad('email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)),e6=bad('consent',!F.consent.checked);
+    var m=e1?'חסר שם.':e2?'חסר שם משפחה.':e4?'צריך מספר נייד תקין, למשל 050-1234567.':e5?'כתובת המייל לא נראית תקינה.':e6?'כדי לתאם את הפגישה צריך לסמן את האישור.':'';
+    if(m){err.textContent=m;err.classList.add('on');return}
+    err.classList.remove('on');
+    if(C.preview||C.local){showCal();return}
+    btn.disabled=true;var label=btn.textContent;btn.textContent='שולח...';
+    fetch(C.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:C.page,fname:fn,lname:ln,phone:ph,email:em,whatsappConsent:F.consent.checked,website:F.website.value,utm:location.search.slice(0,600)})})
+    .then(function(r){return r.json().then(function(j){return{ok:r.ok&&j&&j.ok,j:j}})})
+    .then(function(r){if(!r.ok)throw new Error((r.j&&r.j.code)||'fail');if(window.fbq)fbq('track','Lead',{content_name:C.page},{eventID:'lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)});showCal()})
+    .catch(function(e){btn.disabled=false;btn.textContent=label;err.textContent=e.message==='invalid_fields'?'משהו בפרטים לא עבר. אפשר לבדוק את המייל ואת המספר?':'משהו לא עבד בשליחה. אפשר לנסות שוב?';err.classList.add('on')});
+  });
+})();
+</script>
+</body>
+</html>

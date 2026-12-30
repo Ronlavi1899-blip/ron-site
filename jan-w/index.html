@@ -356,6 +356,8 @@ p{text-wrap:pretty}
 .hero__bar{display:flex;align-items:center;justify-content:center;gap:.55rem;font-family:var(--display);font-weight:700;font-size:1rem;color:#1a1408;background:var(--dawn-hi);border-radius:16px 16px 0 0;padding:.6rem 1rem}
 .hero__bar svg{width:.85rem;height:.85rem}
 .hero__bar+.frame{border-top-left-radius:0;border-top-right-radius:0}
+.hero__cta{display:flex;justify-content:center;padding:clamp(1.3rem,4vw,1.8rem) 0 clamp(1.6rem,5vw,2.4rem)}
+@media (max-width:560px){.hero__cta .btn{width:100%}}
 .hero__form{margin:clamp(1.8rem,6vw,2.6rem) auto 0;max-width:26rem}
 .hero__form .form{opacity:1;transform:none}
 .hero__cta{margin-top:1.4rem;text-align:center}
@@ -491,6 +493,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
       <div class="frame__meta"><span>רון לביא</span><span>סרטון קצר</span></div>
       <div class="frame__soon">הסרטון עולה ממש בקרוב.</div>
     </div>
+    <div class="hero__cta"><a class="btn" href="#book">קביעת פגישת התאמה <svg><use href="#i-left"/></svg></a></div>
   </div>
 </header>
 

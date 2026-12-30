@@ -466,6 +466,20 @@ p{text-wrap:pretty}
 .jcar__slide--quote.slot{outline:2px dashed rgba(192,57,43,.7);outline-offset:-6px}
 .cal iframe{width:100%;min-height:680px;border:0;margin-top:1rem;border-radius:16px;background:#fff}
 .done-msg{color:var(--ink-soft)}
+.ferr{display:block;margin-top:.35rem;color:#b3261e;font-size:.88rem;font-weight:600}
+.check input.bad{outline:2px solid #b3261e;outline-offset:2px}
+.done__note{margin:.2rem 0 .6rem;font-weight:700;color:var(--night)}
+.pick{margin-top:1rem}
+.pick__days{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:none}
+.pick__days::-webkit-scrollbar{display:none}
+.pick__days button,.pick__times button{font:inherit;cursor:pointer;border:1.5px solid rgba(31,43,69,.22);background:#fff;color:var(--ink);border-radius:12px}
+.pick__days button{flex:none;padding:.6rem .85rem;font-weight:700;font-size:.95rem;white-space:nowrap}
+.pick__days button[aria-selected=true]{background:var(--night);border-color:var(--night);color:#fff}
+.pick__times{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2rem,1fr));gap:.5rem;margin:.9rem 0 1.1rem}
+.pick__times button{padding:.75rem .3rem;font-size:1.05rem;font-weight:700;direction:ltr}
+.pick__times button[aria-pressed=true]{background:var(--dawn-hi,#e8b866);border-color:var(--dawn-hi,#e8b866);color:#1a1408}
+.pick__go .btn[disabled]{opacity:.55;cursor:default}
+.pick__ok{font-size:1.1rem;line-height:1.6;padding:1rem 1.1rem;border-radius:14px;background:rgba(232,184,102,.18)}
 </style>
 <script>
 window.SICHA={
@@ -773,29 +787,78 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
 
   /* טופס: שולח ל-/api/lead, ואז היומן נפתח בדף. בטיוטה ובכתובת מקומית לא שולח. */
   var box=$('#book .form'),f=box.querySelector('form.lead'),err=f.querySelector('.form__err'),btn=f.querySelector('button[type=submit]'),done=box.querySelector('.done');
-  function mobileIL(v){var n=String(v).replace(/\D/g,'');return /^05\d{8}$/.test(n)||/^9725\d{8}$/.test(n)}
-  function bad(n,on){var el=f.elements[n];el.classList.toggle('bad',on);if(on)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');return on}
-  f.addEventListener('input',function(e){if(e.target.classList){e.target.classList.remove('bad');e.target.removeAttribute('aria-invalid')}});
-  function showCal(){
-    f.style.display='none';done.classList.add('on');
-    var c=done.querySelector('.cal');
-    if(C.bookingEmbed&&!c.firstChild){var fr=d.createElement('iframe');fr.src=C.bookingEmbed;fr.title='בחירת שעה ביומן';fr.loading='eager';c.appendChild(fr)}
-    else if(!C.bookingEmbed){c.innerHTML='<p class="done-msg">טיוטה: כאן ייפתח היומן לבחירת שעה.</p>'}
-    done.focus({preventScroll:true});box.scrollIntoView({block:'start',behavior:'smooth'});
+  var API=String(C.api||'').replace(/\/lead$/,''),LS='janLead',LSB='janBooked';
+  function normPhone(v){var n=String(v).replace(/\D/g,'');if(/^9725\d{8}$/.test(n))n='0'+n.slice(3);else if(/^97205\d{8}$/.test(n))n=n.slice(3);return n}
+  function mobileIL(v){return /^05\d{8}$/.test(normPhone(v))}
+  function okMail(v){return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(v)}
+  function bad(n,msg){var el=f.elements[n],on=!!msg,lab=el.closest('label'),fe=lab&&lab.querySelector('.ferr');
+    el.classList.toggle('bad',on);if(on)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');
+    if(lab&&!fe&&on){fe=d.createElement('small');fe.className='ferr';fe.id='fe-'+n;lab.appendChild(fe);el.setAttribute('aria-describedby',fe.id)}
+    if(fe)fe.textContent=msg||'';return on}
+  f.addEventListener('input',function(e){if(e.target.name&&e.target.classList.contains('bad'))bad(e.target.name,'')});
+  function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
+  function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v&&Date.now()-v.at<25*864e5?v:null}catch(_){return null}}
+  var DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+  function parts(iso){var p={};new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(iso)).forEach(function(x){p[x.type]=x.value});
+    var wd=new Date(new Date(iso).toLocaleString('en-US',{timeZone:'Asia/Jerusalem'})).getDay();return{key:p.day+'.'+p.month,day:'יום '+DAYS[wd]+' '+p.day+'.'+p.month,time:p.hour+':'+p.minute}}
+  function iframeFallback(c){c.innerHTML='';if(C.bookingEmbed){var fr=d.createElement('iframe');fr.src=C.bookingEmbed;fr.title='בחירת שעה ביומן';fr.loading='eager';c.appendChild(fr)}}
+  function booked(c,start){var q=parts(start);done.querySelector('h3').textContent='הפגישה נקבעה';
+    c.innerHTML='<p class="pick__ok"><b>'+q.day+' בשעה '+q.time+'</b><br>הזימון עם הקישור לגוגל מיט נשלח למייל שלך.</p>'}
+  function picker(c,tok){
+    c.innerHTML='<p class="done-msg">טוען שעות פנויות...</p>';
+    fetch(API+'/slots').then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.ok||!j.slots.length){iframeFallback(c);return}
+      var groups={},order=[];j.slots.forEach(function(s){var q=parts(s.start);if(!groups[q.key]){groups[q.key]={label:q.day,list:[]};order.push(q.key)}groups[q.key].list.push({start:s.start,time:q.time})});
+      c.innerHTML='<div class="pick"><div class="pick__days" role="tablist" aria-label="בחירת יום"></div><div class="pick__times" aria-label="בחירת שעה"></div><div class="pick__go"><button class="btn btn--night btn--block" type="button" disabled>בחר שעה</button><p class="form__err" role="alert"></p></div></div>';
+      var dz=c.querySelector('.pick__days'),tz=c.querySelector('.pick__times'),go=c.querySelector('.pick__go button'),er=c.querySelector('.pick__go .form__err'),sel=null;
+      function showDay(k){[].forEach.call(dz.children,function(b){b.setAttribute('aria-selected',b.dataset.k===k?'true':'false')});tz.innerHTML='';sel=null;go.disabled=true;go.textContent='בחר שעה';
+        groups[k].list.forEach(function(s){var b=d.createElement('button');b.type='button';b.textContent=s.time;b.addEventListener('click',function(){[].forEach.call(tz.children,function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=s.start;go.disabled=false;go.textContent='לקבוע ל'+groups[k].label+' ב-'+s.time});tz.appendChild(b)})}
+      order.forEach(function(k,i){var b=d.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.k=k;b.textContent=groups[k].label;b.addEventListener('click',function(){showDay(k)});dz.appendChild(b)});
+      showDay(order[0]);
+      go.addEventListener('click',function(){if(!sel)return;go.disabled=true;var lbl=go.textContent;go.textContent='קובע...';er.classList.remove('on');
+        fetch(API+'/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tok:tok,start:sel})})
+        .then(function(r){return r.json()}).then(function(j){
+          if(j&&j.ok){store(LSB,{start:j.start||sel,at:Date.now()});booked(c,j.start||sel);return}
+          if(j&&j.code==='expired'){try{localStorage.removeItem(LS)}catch(_){}iframeFallback(c);return}
+          er.textContent=j&&j.code==='slot_unavailable'?'השעה הזאת בדיוק נתפסה. אפשר לבחור שעה אחרת?':'משהו לא עבד בקביעה. אפשר לנסות שוב?';er.classList.add('on');
+          if(j&&j.code==='slot_unavailable'){picker(c,tok);return}
+          go.disabled=false;go.textContent=lbl})
+        .catch(function(){er.textContent='משהו לא עבד בקביעה. אפשר לנסות שוב?';er.classList.add('on');go.disabled=false;go.textContent=lbl})});
+    }).catch(function(){iframeFallback(c)});
   }
+  function showCal(tok,note,noScroll){
+    f.style.display='none';done.classList.add('on');
+    var c=done.querySelector('.cal'),nt=done.querySelector('.done__note');
+    if(note){if(!nt){nt=d.createElement('p');nt.className='done__note';done.insertBefore(nt,c)}nt.textContent=note}
+    var b=load(LSB);
+    if(b)booked(c,b.start);
+    else if(C.preview||C.local)c.innerHTML='<p class="done-msg">טיוטה: כאן ייפתח היומן לבחירת שעה.</p>';
+    else if(tok)picker(c,tok);
+    else iframeFallback(c);
+    if(!noScroll){done.focus({preventScroll:true});box.scrollIntoView({block:'start',behavior:'smooth'})}
+  }
+  /* כבר השאיר פרטים בדפדפן הזה? ישר לבחירת שעה */
+  var seen=load(LS);if(seen&&!C.preview)showCal(seen.tok,load(LSB)?'':'כבר השארת פרטים - נשאר רק לבחור שעה.',true);
+  var sending=false;
   f.addEventListener('submit',function(ev){
-    ev.preventDefault();
+    ev.preventDefault();if(sending)return;
     var F=f.elements,fn=F.fname.value.trim(),ln=F.lname.value.trim(),ph=F.phone.value.trim(),em=F.email.value.trim();
-    var e1=bad('fname',fn.length<2),e2=bad('lname',ln.length<2),e4=bad('phone',!mobileIL(ph)),e5=bad('email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)),e6=bad('consent',!F.consent.checked);
-    var m=e1?'חסר שם.':e2?'חסר שם משפחה.':e4?'צריך מספר נייד תקין, למשל 050-1234567.':e5?'כתובת המייל לא נראית תקינה.':e6?'כדי לתאם את הפגישה צריך לסמן את האישור.':'';
-    if(m){err.textContent=m;err.classList.add('on');return}
+    var e1=bad('fname',fn.length<2?'חסר שם.':''),e2=bad('lname',ln.length<2?'חסר שם משפחה.':''),
+        e4=bad('phone',!ph?'חסר מספר נייד.':!mobileIL(ph)?'צריך מספר נייד ישראלי תקין, למשל 050-1234567.':''),
+        e5=bad('email',!em?'חסר מייל.':!okMail(em)?'כתובת המייל לא נראית תקינה, למשל name@gmail.com.':''),
+        e6=!F.consent.checked;F.consent.classList.toggle('bad',e6);
+    var first=e1?'fname':e2?'lname':e4?'phone':e5?'email':e6?'consent':'';
+    if(first){err.textContent=e6&&first==='consent'?'כדי לתאם את הפגישה צריך לסמן את האישור.':'יש פרט שצריך לתקן, מסומן באדום.';err.classList.add('on');F[first].focus();return}
     err.classList.remove('on');
     if(C.preview||C.local){showCal();return}
-    btn.disabled=true;var label=btn.textContent;btn.textContent='שולח...';
-    fetch(C.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:C.page,fname:fn,lname:ln,phone:ph,email:em,whatsappConsent:F.consent.checked,website:F.website.value,utm:location.search.slice(0,600)})})
+    sending=true;btn.disabled=true;var label=btn.textContent;btn.textContent='שולח...';
+    fetch(C.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:C.page,fname:fn,lname:ln,phone:normPhone(ph),email:em,whatsappConsent:F.consent.checked,website:F.website.value,utm:location.search.slice(0,600)})})
     .then(function(r){return r.json().then(function(j){return{ok:r.ok&&j&&j.ok,j:j}})})
-    .then(function(r){if(!r.ok)throw new Error((r.j&&r.j.code)||'fail');if(window.fbq)fbq('track','Lead',{content_name:C.page},{eventID:'lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)});showCal()})
-    .catch(function(e){btn.disabled=false;btn.textContent=label;err.textContent=e.message==='invalid_fields'?'משהו בפרטים לא עבר. אפשר לבדוק את המייל ואת המספר?':'משהו לא עבד בשליחה. אפשר לנסות שוב?';err.classList.add('on')});
+    .then(function(r){if(!r.ok)throw new Error((r.j&&r.j.code)||'fail');
+      if(!r.j.dup&&window.fbq)fbq('track','Lead',{content_name:C.page},{eventID:'lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)});
+      if(r.j.tok)store(LS,{tok:r.j.tok,at:Date.now()});
+      btn.textContent='נשלח';showCal(r.j.tok,r.j.dup?'כבר השארת פרטים - נשאר רק לבחור שעה.':'')})
+    .catch(function(e){sending=false;btn.disabled=false;btn.textContent=label;err.textContent=e.message==='invalid_fields'?'משהו בפרטים לא עבר. אפשר לבדוק את המייל ואת המספר?':e.message==='rate_limited'?'נשלחו כמה טפסים ברצף. אפשר לנסות שוב בעוד כמה דקות.':'משהו לא עבד בשליחה. אפשר לנסות שוב?';err.classList.add('on')});
   });
 })();
 </script>

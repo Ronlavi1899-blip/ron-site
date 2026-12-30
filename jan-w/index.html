@@ -356,8 +356,14 @@ p{text-wrap:pretty}
 .hero__bar{display:flex;align-items:center;justify-content:center;gap:.55rem;font-family:var(--display);font-weight:700;font-size:1rem;color:#1a1408;background:var(--dawn-hi);border-radius:16px 16px 0 0;padding:.6rem 1rem}
 .hero__bar svg{width:.85rem;height:.85rem}
 .hero__bar+.frame{border-top-left-radius:0;border-top-right-radius:0}
-.hero__cta{display:flex;justify-content:center;padding:clamp(1.3rem,4vw,1.8rem) 0 clamp(1.6rem,5vw,2.4rem)}
-@media (max-width:560px){.hero__cta .btn{width:100%}}
+.hero__cta--2{display:flex;justify-content:center;gap:.7rem;padding:clamp(1.1rem,4vw,1.6rem) 0 0;margin-top:0!important}
+.hero__cta--2 .btn{width:auto!important;max-width:none!important;min-width:12rem}
+.btn--line{background:transparent;color:#fff;border:1.5px solid rgba(232,184,102,.75);box-shadow:none}
+.btn--line:hover{background:rgba(232,184,102,.12)}
+@media (max-width:560px){.hero__cta--2 .btn{flex:1 1 0;min-width:0;padding-inline:.8rem;font-size:1.05rem;min-height:3.4rem}}
+.hero__down{display:grid;place-items:center;width:2.8rem;height:2.8rem;margin:.6rem auto clamp(.8rem,3vw,1.6rem);color:var(--dawn-hi);text-decoration:none;animation:bob 1.8s ease-in-out infinite}
+.hero__down svg{width:1.7rem;height:1.7rem}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 .hero__form{margin:clamp(1.8rem,6vw,2.6rem) auto 0;max-width:26rem}
 .hero__form .form{opacity:1;transform:none}
 .hero__cta{margin-top:1.4rem;text-align:center}
@@ -493,7 +499,8 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
       <div class="frame__meta"><span>רון לביא</span><span>סרטון קצר</span></div>
       <div class="frame__soon">הסרטון עולה ממש בקרוב.</div>
     </div>
-    <div class="hero__cta"><a class="btn" href="#book">קביעת פגישת התאמה <svg><use href="#i-left"/></svg></a></div>
+    <div class="hero__cta hero__cta--2"><a class="btn" href="#book">לקביעת שיחה <svg><use href="#i-left"/></svg></a><a class="btn btn--line" href="#more">פרטים נוספים</a></div>
+    <a class="hero__down" href="#more" aria-label="לגלול לפרטים נוספים"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></a>
   </div>
 </header>
 
@@ -522,7 +529,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
 </section>
 
 <!-- ============ פתיחה: הבעיה (תבנית: שורות עם פס צד + שורת מחץ). הטקסט יגיע מרון ============ -->
-<section class="sec sand pain">
+<section class="sec sand pain" id="more">
   <div class="wrap narrow">
     <h2 class="h2 rv">כמה זמן זה כבר ככה?</h2>
     <ul class="pain__lines">

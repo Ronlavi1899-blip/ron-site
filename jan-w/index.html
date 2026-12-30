@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="he" data-build="1798655428">
+<html dir="rtl" lang="he" data-build="1798655525">
 <head>
 <script>/* לא להיתקע על גרסה ישנה מהמטמון (GitHub Pages שומר 10 דקות): אם יש גרסה חדשה - טוענים אותה */(function(){try{var B=document.documentElement.getAttribute('data-build');if(!window.fetch||!window.URL)return;fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/data-build="(\d+)"/);if(!m||m[1]===B)return;var u=new URL(location.href);if(u.searchParams.get('b')===m[1])return;u.searchParams.set('b',m[1]);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
@@ -832,6 +832,8 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
     c.innerHTML='<p class="pick__ok"><b>'+q.day+' בשעה '+q.time+'</b><br>הזימון עם הקישור לגוגל מיט נשלח למייל שלך.</p>'}
   var MON=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
   function ilDate(iso){var x=new Date(new Date(iso).toLocaleString('en-US',{timeZone:'Asia/Jerusalem'}));return{y:x.getFullYear(),m:x.getMonth(),d:x.getDate(),wd:x.getDay(),key:x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()}}
+  var needAlign=false;
+  function alignCard(){requestAnimationFrame(function(){requestAnimationFrame(function(){var y=box.getBoundingClientRect().top+(window.pageYOffset||0)-16;window.scrollTo(0,Math.max(0,y))})})}
   function picker(c,tok){
     c.innerHTML='<p class="done-msg">טוען שעות פנויות...</p>';
     fetch(API+'/slots').then(function(r){return r.json()}).then(function(j){
@@ -845,11 +847,13 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
           cells+=on?'<button type="button" class="pick__d on" data-k="'+k+'" aria-label="יום '+DAYS[t.getDay()]+', '+t.getDate()+' ב'+MON[t.getMonth()]+'">'+t.getDate()+'</button>':'<span class="pick__d" aria-hidden="true">'+t.getDate()+'</span>'}
         c.innerHTML='<div class="pick"><h3 class="pick__h">מתי נוח לך?</h3><div class="pick__mon">'+Object.keys(mons).join(' - ')+'</div><div class="pick__grid">'+['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'].map(function(w){return '<span class="pick__wd">'+w+'</span>'}).join('')+cells+'</div><p class="pick__tz">שעון ישראל · חצי שעה בגוגל מיט</p></div>';
         [].forEach.call(c.querySelectorAll('.pick__d.on'),function(b){b.addEventListener('click',function(){times(b.dataset.k)})});
+        if(needAlign){needAlign=false;alignCard()}
       }
       function times(k){
         var list=byDay[k],q=ilDate(list[0].start);
         c.innerHTML='<div class="pick"><h3 class="pick__h">מתי נוח לך?</h3><button type="button" class="pick__back"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>כל הימים</button><div class="pick__date">יום '+DAYS[q.wd]+', '+q.d+' ב'+MON[q.m]+'</div><div class="pick__list"></div><p class="form__err" role="alert"></p></div>';
         c.querySelector('.pick__back').addEventListener('click',days);
+        if(box.getBoundingClientRect().top<0)alignCard();
         var L=c.querySelector('.pick__list'),er=c.querySelector('.form__err');
         list.forEach(function(s){
           var row=d.createElement('div');row.className='pick__row';
@@ -881,7 +885,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
     else if(C.preview||C.local)c.innerHTML='<p class="done-msg">טיוטה: כאן ייפתח היומן לבחירת שעה.</p>';
     else if(tok)picker(c,tok);
     else iframeFallback(c);
-    if(!noScroll){done.focus({preventScroll:true});requestAnimationFrame(function(){requestAnimationFrame(function(){var y=box.getBoundingClientRect().top+(window.pageYOffset||0)-16;window.scrollTo(0,Math.max(0,y))})})}
+    if(!noScroll){done.focus({preventScroll:true});needAlign=true;alignCard()}
   }
   /* כבר השאיר פרטים בדפדפן הזה? ישר לבחירת שעה */
   var seen=load(LS);if(seen&&!C.preview)showCal(seen.tok,load(LSB)?'':'כבר השארת פרטים - נשאר רק לבחור שעה.',true);

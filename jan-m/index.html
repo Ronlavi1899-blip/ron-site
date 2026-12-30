@@ -145,7 +145,9 @@ p{text-wrap:pretty}
 .frame.is-soon .frame__soon{display:grid}
 .frame__sound{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:.9rem 0 0;border:0;background:transparent;cursor:pointer;font:inherit;color:#1a1408}
 .frame__sound span{display:inline-flex;align-items:center;gap:.5rem;background:var(--dawn-hi);font-weight:800;font-size:1rem;padding:.6rem 1.15rem;border-radius:999px;box-shadow:0 10px 30px -8px rgba(0,0,0,.7)}
-.frame__sound svg{width:.85rem;height:.85rem}
+.frame__sound svg{width:1.15rem;height:1.15rem}
+.frame__sound span{font-size:1.05rem;animation:snd 2.2s ease-in-out infinite}
+@keyframes snd{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @media (min-width:900px){.video .wrap{max-width:60rem}}
 
 /* ---------- מתאים לך אם ---------- */
@@ -699,14 +701,41 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
     if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/))return 'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0&playsinline=1';
     if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return 'https://player.vimeo.com/video/'+m[1]+'?autoplay=1&title=0&byline=0&portrait=0';
     return null}
-  play.addEventListener('click',function(){
+  var POSTER='/jan-assets/vsl-jan-v1-poster.jpg',auto=null;
+  function startFull(v){ /* קול + מההתחלה + כפתורי שליטה */
+    v.muted=false;v.controls=true;try{v.currentTime=0}catch(e){}
+    var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+    var o=frame.querySelector('.frame__sound');if(o)o.remove();
+    if(window.fbq)fbq('trackCustom','VSLPlay',{page:C.page});
+  }
+  function manual(){ /* כמו קודם: לחיצה על הפוסטר */
     if(!C.vsl){frame.classList.add('is-soon');return}
+    if(auto){startFull(auto);return}
     var src=embed(C.vsl),el;
     if(src){el=d.createElement('iframe');el.src=src;el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title='הסרטון של רון'}
-    else{el=d.createElement('video');el.src=C.vsl;el.controls=true;el.autoplay=true;el.playsInline=true;el.setAttribute('playsinline','');el.poster='/jan-assets/vsl-jan-v1-poster.jpg';el.preload='auto'}
+    else{el=d.createElement('video');el.src=C.vsl;el.controls=true;el.autoplay=true;el.playsInline=true;el.setAttribute('playsinline','');el.poster=POSTER;el.preload='auto'}
     frame.innerHTML='';frame.appendChild(el);
     if(window.fbq)fbq('trackCustom','VSLPlay',{page:C.page});
-  });
+  }
+  play.addEventListener('click',manual);
+  /* ניגון אוטומטי מושתק עם טעינת הדף (בקשת רון 30.12). נחסם? נשאר הפוסטר */
+  if(C.vsl&&!embed(C.vsl)){
+    var v=d.createElement('video');
+    v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');
+    v.autoplay=true;v.preload='metadata';v.poster=POSTER;v.src=C.vsl;v.setAttribute('aria-label','הסרטון של רון');
+    frame.insertBefore(v,frame.firstChild);
+    var pr=v.play();
+    var ok=function(){
+      auto=v;
+      [].forEach.call(frame.querySelectorAll('img,.frame__play,.frame__meta'),function(n){n.remove()});
+      var b=d.createElement('button');b.type='button';b.className='frame__sound';
+      b.innerHTML='<span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12"/></svg>לחץ להפעלת הקול</span>';
+      b.addEventListener('click',function(){startFull(v)});
+      frame.appendChild(b);
+    };
+    var fail=function(){if(v.parentNode)v.remove()};
+    if(pr&&pr.then)pr.then(ok,fail);else setTimeout(function(){v.paused?fail():ok()},400);
+  }
 
   /* קרוסלת ההוכחות */
   var car=$('#car'),track=car.querySelector('.jcar__track'),slides=[].slice.call(track.children),dots=car.querySelector('.jcar__dots'),prev=car.querySelector('.jcar__prev'),next=car.querySelector('.jcar__next'),cur=0;

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="he">
+<html dir="rtl" lang="he" data-build="1798654451">
 <head>
+<script>/* לא להיתקע על גרסה ישנה מהמטמון (GitHub Pages שומר 10 דקות): אם יש גרסה חדשה - טוענים אותה */(function(){try{var B=document.documentElement.getAttribute('data-build');if(!window.fetch||!window.URL)return;fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/data-build="(\d+)"/);if(!m||m[1]===B)return;var u=new URL(location.href);if(u.searchParams.get('b')===m[1])return;u.searchParams.set('b',m[1]);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>לחזור לישון רצוף - תוך 30 יום - רון לביא</title>
@@ -524,7 +525,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
   <div class="hero__video" id="video">
     <p class="hero__bar"><svg><use href="#i-play"/></svg>לצפות בסרטון</p>
     <div class="frame" id="frame" style="--d:.1s">
-      <video id="vsl" src="/jan-assets/vsl-jan-v2.2.mp4" poster="/jan-assets/vsl-jan-v1-poster.jpg" muted autoplay playsinline webkit-playsinline preload="metadata" disablepictureinpicture aria-label="הסרטון של רון"></video>
+      <video id="vsl" src="/jan-assets/vsl-jan-v2.2-preview.mp4" poster="/jan-assets/vsl-jan-v1-poster.jpg" muted autoplay playsinline webkit-playsinline preload="metadata" disablepictureinpicture aria-label="הסרטון של רון"></video>
       <button class="frame__play" type="button" id="play" aria-label="לנגן את הסרטון"><b><svg><use href="#i-play"/></svg></b></button>
       <div class="frame__soon">הסרטון עולה ממש בקרוב.</div>
     </div>
@@ -687,11 +688,10 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
     </div>
     <div class="form rv">
       <form class="lead" novalidate>
-        <label class="field"><span>שם</span><input name="fname" type="text" autocomplete="given-name" required maxlength="60"></label>
-        <label class="field"><span>שם משפחה</span><input name="lname" type="text" autocomplete="family-name" required maxlength="60"></label>
+        <label class="field"><span>שם מלא</span><input name="fullname" type="text" autocomplete="name" required maxlength="90"></label>
         <label class="field"><span>מספר פלאפון</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required maxlength="20" placeholder="050-0000000"></label>
         <label class="field"><span>מייל</span><input name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required maxlength="254"></label>
-        <label class="check"><input name="consent" type="checkbox" required><span>אני מאשרת שליחת הודעות אישיות מרון</span></label>
+        <label class="check"><input name="consent" type="checkbox" required><span>אני מאשרת את <a href="https://www.mailflow.co.il/api/public/privacy/728132e4-72e8-47cd-a62e-764b831aa155" target="_blank" rel="noopener">תנאי הפרטיות</a> וקבלת הודעות מרון</span></label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn--night btn--block" type="submit">לבחירת שעה ביומן</button>
         <p class="form__err" role="alert"></p>
@@ -726,10 +726,19 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
   /* סרטון: <video> כבר ב-HTML עם muted autoplay playsinline (דרישות iOS).
      מתנגן מושתק? מחליפים את כפתור הניגון ב"להפעלת הקול". נחסם (חיסכון סוללה וכו')? נשאר הפוסטר + כפתור ניגון, לחיצה אחת מנגנת עם קול. */
   var v=$('#vsl'),full=false;
+  /* אבחון זמני: ?debug=1 מציג בפינה מה קרה ב-play() */
+  var DBG=/[?&]debug=1/.test(location.search),dbox=null;
+  function dbg(what,pr){if(!DBG)return;if(!dbox){dbox=d.createElement('pre');dbox.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99999;max-width:94vw;margin:0;padding:6px 8px;font:11px/1.35 monospace;direction:ltr;text-align:left;white-space:pre-wrap;background:rgba(0,0,0,.82);color:#7f7;border-radius:6px';d.body.appendChild(dbox)}
+    function line(s){var t=new Date().toTimeString().slice(0,8);dbox.textContent+=t+' '+s+'\n'}
+    var st=function(){return ' rs='+v.readyState+' ns='+v.networkState+' paused='+v.paused+' muted='+v.muted+(v.error?' err='+v.error.code:'')};
+    if(pr&&pr.then){pr.then(function(){line(what+': OK'+st())},function(e){line(what+': '+(e&&e.name)+' '+(e&&e.message||'').slice(0,60)+st())})}else line(what+st())}
+  if(DBG&&v){dbg('ua '+navigator.userAgent.replace(/^Mozilla\/5\.0 /,'').slice(0,110));dbg('build '+d.documentElement.getAttribute('data-build')+' src '+v.currentSrc.split('/').pop());['loadedmetadata','canplay','playing','pause','stalled','error'].forEach(function(e){v.addEventListener(e,function(){dbg('ev '+e)})})}
   function startFull(){
     if(full)return;full=true;
+    /* התצוגה המקדימה בלי ערוץ קול (iOS מנגן אותה לבד בקלות). בלחיצה עוברים לקובץ המלא עם קול מ-0:00 */
+    if(C.vsl&&v.getAttribute('src')!==C.vsl){v.src=C.vsl;v.load()}
     v.muted=false;v.removeAttribute('muted');v.controls=true;try{v.currentTime=0}catch(e){}
-    var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play()});
+    var pr=v.play();dbg('full play()',pr);if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play()});
     [].forEach.call(frame.querySelectorAll('.frame__sound,.frame__play'),function(n){n.remove()});
     if(window.fbq)fbq('trackCustom','VSLPlay',{page:C.page});
   }
@@ -745,7 +754,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
       b.addEventListener('click',startFull);
       frame.appendChild(b);
     });
-    var kick=function(){if(full||!v.paused)return;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})};
+    var kick=function(){if(full||!v.paused)return;var pr=v.play();dbg('autoplay play()',pr);if(pr&&pr.catch)pr.catch(function(){})};
     kick();
     ['loadedmetadata','canplay'].forEach(function(e){v.addEventListener(e,kick,{once:true})});
     d.addEventListener('visibilitychange',function(){if(!d.hidden)kick()});
@@ -843,17 +852,17 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
   var sending=false;
   f.addEventListener('submit',function(ev){
     ev.preventDefault();if(sending)return;
-    var F=f.elements,fn=F.fname.value.trim(),ln=F.lname.value.trim(),ph=F.phone.value.trim(),em=F.email.value.trim();
-    var e1=bad('fname',fn.length<2?'חסר שם.':''),e2=bad('lname',ln.length<2?'חסר שם משפחה.':''),
+    var F=f.elements,nm=F.fullname.value.trim().replace(/\s+/g,' '),ph=F.phone.value.trim(),em=F.email.value.trim();
+    var e1=bad('fullname',nm.length<2?'חסר שם מלא.':''),e2=false,
         e4=bad('phone',!ph?'חסר מספר נייד.':!mobileIL(ph)?'צריך מספר נייד ישראלי תקין, למשל 050-1234567.':''),
         e5=bad('email',!em?'חסר מייל.':!okMail(em)?'כתובת המייל לא נראית תקינה, למשל name@gmail.com.':''),
         e6=!F.consent.checked;F.consent.classList.toggle('bad',e6);
-    var first=e1?'fname':e2?'lname':e4?'phone':e5?'email':e6?'consent':'';
-    if(first){err.textContent=e6&&first==='consent'?'כדי לתאם את הפגישה צריך לסמן את האישור.':'יש פרט שצריך לתקן, מסומן באדום.';err.classList.add('on');F[first].focus();return}
+    var first=e1?'fullname':e4?'phone':e5?'email':e6?'consent':'';
+    if(first){err.textContent=e6&&first==='consent'?'כדי להשלים את ההרשמה צריך לאשר את תנאי הפרטיות וקבלת הודעות.':'יש פרט שצריך לתקן, מסומן באדום.';err.classList.add('on');F[first].focus();return}
     err.classList.remove('on');
     if(C.preview||C.local){showCal();return}
     sending=true;btn.disabled=true;var label=btn.textContent;btn.textContent='שולח...';
-    fetch(C.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:C.page,fname:fn,lname:ln,phone:normPhone(ph),email:em,whatsappConsent:F.consent.checked,website:F.website.value,utm:location.search.slice(0,600)})})
+    fetch(C.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:C.page,name:nm,phone:normPhone(ph),email:em,whatsappConsent:F.consent.checked,website:F.website.value,utm:location.search.slice(0,600)})})
     .then(function(r){return r.json().then(function(j){return{ok:r.ok&&j&&j.ok,j:j}})})
     .then(function(r){if(!r.ok)throw new Error((r.j&&r.j.code)||'fail');
       if(!r.j.dup&&window.fbq)fbq('track','Lead',{content_name:C.page},{eventID:'lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)});

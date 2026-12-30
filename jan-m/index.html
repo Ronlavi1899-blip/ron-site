@@ -509,9 +509,8 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
   <div class="hero__video" id="video">
     <p class="hero__bar"><svg><use href="#i-play"/></svg>לצפות בסרטון</p>
     <div class="frame" id="frame" style="--d:.1s">
-      <img src="/jan-assets/vsl-jan-v1-poster.jpg" alt="רון לביא - הסרטון" width="1280" height="720" fetchpriority="high">
+      <video id="vsl" src="/jan-assets/vsl-jan-v2.2.mp4" poster="/jan-assets/vsl-jan-v1-poster.jpg" muted autoplay playsinline webkit-playsinline preload="metadata" disablepictureinpicture aria-label="הסרטון של רון"></video>
       <button class="frame__play" type="button" id="play" aria-label="לנגן את הסרטון"><b><svg><use href="#i-play"/></svg></b></button>
-      <div class="frame__meta"><span>רון לביא</span><span>סרטון קצר</span></div>
       <div class="frame__soon">הסרטון עולה ממש בקרוב.</div>
     </div>
     <div class="hero__cta hero__cta--2"><a class="btn" href="#book">לקביעת שיחה <svg><use href="#i-left"/></svg></a><a class="btn btn--line" href="#offer">פרטים נוספים</a></div>
@@ -709,40 +708,35 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
     if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/))return 'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0&playsinline=1';
     if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return 'https://player.vimeo.com/video/'+m[1]+'?autoplay=1&title=0&byline=0&portrait=0';
     return null}
-  var POSTER='/jan-assets/vsl-jan-v1-poster.jpg',auto=null;
-  function startFull(v){ /* קול + מההתחלה + כפתורי שליטה */
-    v.muted=false;v.controls=true;try{v.currentTime=0}catch(e){}
-    var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
-    var o=frame.querySelector('.frame__sound');if(o)o.remove();
+  /* סרטון: <video> כבר ב-HTML עם muted autoplay playsinline (דרישות iOS).
+     מתנגן מושתק? מחליפים את כפתור הניגון ב"להפעלת הקול". נחסם (חיסכון סוללה וכו')? נשאר הפוסטר + כפתור ניגון, לחיצה אחת מנגנת עם קול. */
+  var v=$('#vsl'),full=false;
+  function startFull(){
+    if(full)return;full=true;
+    v.muted=false;v.removeAttribute('muted');v.controls=true;try{v.currentTime=0}catch(e){}
+    var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play()});
+    [].forEach.call(frame.querySelectorAll('.frame__sound,.frame__play'),function(n){n.remove()});
     if(window.fbq)fbq('trackCustom','VSLPlay',{page:C.page});
   }
-  function manual(){ /* כמו קודם: לחיצה על הפוסטר */
-    if(!C.vsl){frame.classList.add('is-soon');return}
-    if(auto){startFull(auto);return}
-    var src=embed(C.vsl),el;
-    if(src){el=d.createElement('iframe');el.src=src;el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title='הסרטון של רון'}
-    else{el=d.createElement('video');el.src=C.vsl;el.controls=true;el.autoplay=true;el.playsInline=true;el.setAttribute('playsinline','');el.poster=POSTER;el.preload='auto'}
-    frame.innerHTML='';frame.appendChild(el);
-    if(window.fbq)fbq('trackCustom','VSLPlay',{page:C.page});
-  }
-  play.addEventListener('click',manual);
-  /* ניגון אוטומטי מושתק עם טעינת הדף (בקשת רון 30.12). נחסם? נשאר הפוסטר */
-  if(C.vsl&&!embed(C.vsl)){
-    var v=d.createElement('video');
-    v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');
-    v.autoplay=true;v.preload='metadata';v.poster=POSTER;v.src=C.vsl;v.setAttribute('aria-label','הסרטון של רון');
-    frame.insertBefore(v,frame.firstChild);
-    var pr=v.play();
-    var ok=function(){
-      auto=v;
-      [].forEach.call(frame.querySelectorAll('img,.frame__play,.frame__meta'),function(n){n.remove()});
+  if(v){
+    v.muted=true;v.defaultMuted=true;
+    play.addEventListener('click',startFull);
+    var shown=false;
+    v.addEventListener('playing',function(){
+      if(full||shown||!v.muted)return;shown=true;
+      play.remove();
       var b=d.createElement('button');b.type='button';b.className='frame__sound';
       b.innerHTML='<span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12"/></svg>לחץ להפעלת הקול</span>';
-      b.addEventListener('click',function(){startFull(v)});
+      b.addEventListener('click',startFull);
       frame.appendChild(b);
-    };
-    var fail=function(){if(v.parentNode)v.remove()};
-    if(pr&&pr.then)pr.then(ok,fail);else setTimeout(function(){v.paused?fail():ok()},400);
+    });
+    var kick=function(){if(full||!v.paused)return;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})};
+    kick();
+    ['loadedmetadata','canplay'].forEach(function(e){v.addEventListener(e,kick,{once:true})});
+    d.addEventListener('visibilitychange',function(){if(!d.hidden)kick()});
+    window.addEventListener('pageshow',kick);
+  } else {
+    play.addEventListener('click',function(){frame.classList.add('is-soon')});
   }
 
   /* מונים בסיפור של ב׳: רצים פעם אחת כשהסעיף נכנס למסך (בקשת רון 30.12) */

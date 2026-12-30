@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="he" data-build="1798654451">
+<html dir="rtl" lang="he" data-build="1798655311">
 <head>
 <script>/* לא להיתקע על גרסה ישנה מהמטמון (GitHub Pages שומר 10 דקות): אם יש גרסה חדשה - טוענים אותה */(function(){try{var B=document.documentElement.getAttribute('data-build');if(!window.fetch||!window.URL)return;fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/data-build="(\d+)"/);if(!m||m[1]===B)return;var u=new URL(location.href);if(u.searchParams.get('b')===m[1])return;u.searchParams.set('b',m[1]);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
@@ -248,7 +248,7 @@ p{text-wrap:pretty}
 .fine{margin-top:2rem;font-size:.95rem;color:var(--ink-soft);max-width:44ch}
 
 /* ---------- טופס ---------- */
-.book{background:var(--deep);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.book{background:var(--deep);color:#fff;position:relative;z-index:2;overflow:hidden;isolation:isolate}
 .book::before{content:"";position:absolute;inset:auto -30% -45% -30%;height:90%;z-index:-1;background:radial-gradient(closest-side,rgba(201,138,43,.32),rgba(201,138,43,.08) 55%,transparent)}
 .book h2{font-size:clamp(2.7rem,11.5vw,5rem)}
 .book .dawn,.book .eyebrow{color:var(--dawn-hi)}
@@ -273,7 +273,7 @@ p{text-wrap:pretty}
 .form__fine{margin-top:1rem;font-size:.8rem;color:var(--ink-soft);text-align:center}
 .form__fine a{text-underline-offset:2px}
 .done{display:none;text-align:center;padding-block:1rem}
-.done.on{display:block;animation:rise .7s var(--ease) both}
+.done.on{display:block}
 .done i{display:grid;place-items:center;width:4rem;height:4rem;border-radius:50%;background:var(--night);color:var(--dawn-hi);margin:0 auto 1.1rem}
 .done svg{width:1.9rem;height:1.9rem}
 .done h3{font-size:1.9rem}
@@ -471,16 +471,31 @@ p{text-wrap:pretty}
 .check input.bad{outline:2px solid #b3261e;outline-offset:2px}
 .done__note{margin:.2rem 0 .6rem;font-weight:700;color:var(--night)}
 .book__grid>*{min-width:0}
-.pick{margin-top:1rem}
-.pick__days{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:none}
-.pick__days::-webkit-scrollbar{display:none}
-.pick__days button,.pick__times button{font:inherit;cursor:pointer;border:1.5px solid rgba(31,43,69,.22);background:#fff;color:var(--ink);border-radius:12px}
-.pick__days button{flex:none;padding:.6rem .7rem;font-weight:700;font-size:.9rem;white-space:nowrap}
-.pick__days button[aria-selected=true]{background:var(--night);border-color:var(--night);color:#fff}
-.pick__times{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2rem,1fr));gap:.5rem;margin:.9rem 0 1.1rem}
-.pick__times button{padding:.75rem .3rem;font-size:1.05rem;font-weight:700;direction:ltr}
-.pick__times button[aria-pressed=true]{background:var(--dawn-hi,#e8b866);border-color:var(--dawn-hi,#e8b866);color:#1a1408}
-.pick__go .btn[disabled]{opacity:.55;cursor:default}
+/* בחירת שעה (30.12, אחרי רון: "הקודם היה יפה") - באותו מבנה של היומן של MailFlow: חודש עם ימים, ואז רשימת שעות. בצבעי הדף */
+.pick{margin-top:.4rem;text-align:start}
+.pick__h{font-family:var(--display);font-weight:800;font-size:1.45rem;color:var(--ink);margin:0 0 1rem}
+.pick__mon{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1.05rem;margin-bottom:.6rem}
+.pick__grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.35rem;text-align:center}
+.pick__wd{font-size:.82rem;color:var(--ink-soft);padding-bottom:.35rem}
+.pick__d{width:2.75rem;height:2.75rem;margin:0 auto;display:grid;place-items:center;border-radius:50%;border:0;background:none;font:inherit;font-size:1.02rem;color:rgba(29,28,26,.32)}
+.pick__d.on{background:rgba(31,43,69,.09);color:var(--night);font-weight:800;cursor:pointer}
+.pick__d.on:hover{background:rgba(31,43,69,.16)}
+.pick__d.sel{background:var(--night);color:#fff}
+.pick__back{display:inline-flex;align-items:center;gap:.3rem;border:0;background:none;padding:.2rem 0;font:inherit;font-weight:700;color:var(--night);cursor:pointer;margin-bottom:.7rem}
+.pick__back svg{width:1rem;height:1rem}
+.pick__date{font-weight:800;font-size:1.05rem;margin-bottom:.8rem}
+.pick__list{display:grid;gap:.6rem}
+.pick__row{display:grid;grid-template-columns:1fr;gap:.5rem}
+.pick__row.sel{grid-template-columns:1fr 1fr}
+.pick__t,.pick__go{min-height:3.25rem;border-radius:12px;font:inherit;font-size:1.08rem;font-weight:800;cursor:pointer}
+.pick__t{border:1.5px solid rgba(31,43,69,.38);background:#fff;color:var(--night);direction:ltr}
+.pick__t:hover{border-color:var(--night);background:rgba(31,43,69,.05)}
+.pick__row.sel .pick__t{background:var(--night);border-color:var(--night);color:#fff}
+.pick__go{border:0;background:var(--dawn-hi);color:#1a1408;box-shadow:0 10px 22px -12px rgba(201,138,43,.9)}
+.pick__go:hover{background:#f0c57a}
+.pick__go[disabled]{opacity:.7;cursor:progress}
+.pick__tz{margin-top:1rem;font-size:.85rem;color:var(--ink-soft)}
+.pick .form__err{margin-top:.8rem}
 .pick__ok{font-size:1.1rem;line-height:1.6;padding:1rem 1.1rem;border-radius:14px;background:rgba(232,184,102,.18)}
 </style>
 <script>
@@ -697,7 +712,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
         <p class="form__err" role="alert"></p>
         <p class="form__fine">הפרטים נשמרים אצלי בלבד. <a href="https://www.mailflow.co.il/api/public/privacy/728132e4-72e8-47cd-a62e-764b831aa155" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
       </form>
-      <div class="done" tabindex="-1"><h3>עכשיו בוחרים שעה</h3><div class="cal"></div></div>
+      <div class="done" tabindex="-1"><h3 class="done__h" hidden>הפגישה נקבעה</h3><div class="cal"></div></div>
     </div>
   </div>
 </section>
@@ -812,28 +827,48 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
   function parts(iso){var p={};new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(iso)).forEach(function(x){p[x.type]=x.value});
     var wd=new Date(new Date(iso).toLocaleString('en-US',{timeZone:'Asia/Jerusalem'})).getDay();return{key:p.day+'.'+p.month,day:'יום '+DAYS[wd]+' '+p.day+'.'+p.month,time:p.hour+':'+p.minute}}
   function iframeFallback(c){c.innerHTML='';if(C.bookingEmbed){var fr=d.createElement('iframe');fr.src=C.bookingEmbed;fr.title='בחירת שעה ביומן';fr.loading='eager';c.appendChild(fr)}}
-  function booked(c,start){var q=parts(start);done.querySelector('h3').textContent='הפגישה נקבעה';
+  function booked(c,start){var q=parts(start);done.querySelector('.done__h').hidden=false;
     c.innerHTML='<p class="pick__ok"><b>'+q.day+' בשעה '+q.time+'</b><br>הזימון עם הקישור לגוגל מיט נשלח למייל שלך.</p>'}
+  var MON=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+  function ilDate(iso){var x=new Date(new Date(iso).toLocaleString('en-US',{timeZone:'Asia/Jerusalem'}));return{y:x.getFullYear(),m:x.getMonth(),d:x.getDate(),wd:x.getDay(),key:x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()}}
   function picker(c,tok){
     c.innerHTML='<p class="done-msg">טוען שעות פנויות...</p>';
     fetch(API+'/slots').then(function(r){return r.json()}).then(function(j){
       if(!j||!j.ok||!j.slots.length){iframeFallback(c);return}
-      var groups={},order=[];j.slots.forEach(function(s){var q=parts(s.start);if(!groups[q.key]){groups[q.key]={label:q.day,list:[]};order.push(q.key)}groups[q.key].list.push({start:s.start,time:q.time})});
-      c.innerHTML='<div class="pick"><div class="pick__days" role="tablist" aria-label="בחירת יום"></div><div class="pick__times" aria-label="בחירת שעה"></div><div class="pick__go"><button class="btn btn--night btn--block" type="button" disabled>בחר שעה</button><p class="form__err" role="alert"></p></div></div>';
-      var dz=c.querySelector('.pick__days'),tz=c.querySelector('.pick__times'),go=c.querySelector('.pick__go button'),er=c.querySelector('.pick__go .form__err'),sel=null;
-      function showDay(k){[].forEach.call(dz.children,function(b){b.setAttribute('aria-selected',b.dataset.k===k?'true':'false')});tz.innerHTML='';sel=null;go.disabled=true;go.textContent='בחר שעה';
-        groups[k].list.forEach(function(s){var b=d.createElement('button');b.type='button';b.textContent=s.time;b.addEventListener('click',function(){[].forEach.call(tz.children,function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=s.start;go.disabled=false;go.textContent='לקבוע ל'+groups[k].label+' ב-'+s.time});tz.appendChild(b)})}
-      order.forEach(function(k,i){var b=d.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.k=k;b.textContent=groups[k].label;b.addEventListener('click',function(){showDay(k)});dz.appendChild(b)});
-      showDay(order[0]);
-      go.addEventListener('click',function(){if(!sel)return;go.disabled=true;var lbl=go.textContent;go.textContent='קובע...';er.classList.remove('on');
-        fetch(API+'/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tok:tok,start:sel})})
-        .then(function(r){return r.json()}).then(function(j){
-          if(j&&j.ok){store(LSB,{start:j.start||sel,at:Date.now()});booked(c,j.start||sel);return}
-          if(j&&j.code==='expired'){try{localStorage.removeItem(LS)}catch(_){}iframeFallback(c);return}
-          er.textContent=j&&j.code==='slot_unavailable'?'השעה הזאת בדיוק נתפסה. אפשר לבחור שעה אחרת?':'משהו לא עבד בקביעה. אפשר לנסות שוב?';er.classList.add('on');
-          if(j&&j.code==='slot_unavailable'){picker(c,tok);return}
-          go.disabled=false;go.textContent=lbl})
-        .catch(function(){er.textContent='משהו לא עבד בקביעה. אפשר לנסות שוב?';er.classList.add('on');go.disabled=false;go.textContent=lbl})});
+      var byDay={};j.slots.forEach(function(s){var q=ilDate(s.start);(byDay[q.key]=byDay[q.key]||[]).push({start:s.start,time:parts(s.start).time})});
+      var today=ilDate(new Date().toISOString()),last=ilDate(j.slots[j.slots.length-1].start);
+      function days(){
+        /* מהשבוע של היום ועד השבוע של היום הפנוי האחרון, כמו היומן של MailFlow */
+        var start=new Date(today.y,today.m,today.d-today.wd),end=new Date(last.y,last.m,last.d+(6-last.wd)),cells='',mons={};
+        for(var t=new Date(start);t<=end;t.setDate(t.getDate()+1)){var k=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(),on=!!byDay[k];mons[MON[t.getMonth()]+' '+t.getFullYear()]=1;
+          cells+=on?'<button type="button" class="pick__d on" data-k="'+k+'" aria-label="יום '+DAYS[t.getDay()]+', '+t.getDate()+' ב'+MON[t.getMonth()]+'">'+t.getDate()+'</button>':'<span class="pick__d" aria-hidden="true">'+t.getDate()+'</span>'}
+        c.innerHTML='<div class="pick"><h3 class="pick__h">מתי נוח לך?</h3><div class="pick__mon">'+Object.keys(mons).join(' - ')+'</div><div class="pick__grid">'+['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'].map(function(w){return '<span class="pick__wd">'+w+'</span>'}).join('')+cells+'</div><p class="pick__tz">שעון ישראל · חצי שעה בגוגל מיט</p></div>';
+        [].forEach.call(c.querySelectorAll('.pick__d.on'),function(b){b.addEventListener('click',function(){times(b.dataset.k)})});
+      }
+      function times(k){
+        var list=byDay[k],q=ilDate(list[0].start);
+        c.innerHTML='<div class="pick"><h3 class="pick__h">מתי נוח לך?</h3><button type="button" class="pick__back"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>כל הימים</button><div class="pick__date">יום '+DAYS[q.wd]+', '+q.d+' ב'+MON[q.m]+'</div><div class="pick__list"></div><p class="form__err" role="alert"></p></div>';
+        c.querySelector('.pick__back').addEventListener('click',days);
+        var L=c.querySelector('.pick__list'),er=c.querySelector('.form__err');
+        list.forEach(function(s){
+          var row=d.createElement('div');row.className='pick__row';
+          var t=d.createElement('button');t.type='button';t.className='pick__t';t.textContent=s.time;
+          t.addEventListener('click',function(){
+            [].forEach.call(L.querySelectorAll('.pick__row.sel'),function(x){x.classList.remove('sel');var g=x.querySelector('.pick__go');if(g)g.remove()});
+            row.classList.add('sel');var go=d.createElement('button');go.type='button';go.className='pick__go';go.textContent='לקבוע';row.appendChild(go);go.focus({preventScroll:true});
+            go.addEventListener('click',function(){go.disabled=true;go.textContent='קובע...';er.classList.remove('on');
+              fetch(API+'/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tok:tok,start:s.start})})
+              .then(function(r){return r.json()}).then(function(j){
+                if(j&&j.ok){store(LSB,{start:j.start||s.start,at:Date.now()});booked(c,j.start||s.start);return}
+                if(j&&j.code==='expired'){try{localStorage.removeItem(LS)}catch(_){}iframeFallback(c);return}
+                if(j&&j.code==='slot_unavailable'){picker(c,tok);return}
+                er.textContent='משהו לא עבד בקביעה. אפשר לנסות שוב?';er.classList.add('on');go.disabled=false;go.textContent='לקבוע'})
+              .catch(function(){er.textContent='משהו לא עבד בקביעה. אפשר לנסות שוב?';er.classList.add('on');go.disabled=false;go.textContent='לקבוע'})});
+          });
+          row.appendChild(t);L.appendChild(row);
+        });
+      }
+      days();
     }).catch(function(){iframeFallback(c)});
   }
   function showCal(tok,note,noScroll){
@@ -845,7 +880,7 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
     else if(C.preview||C.local)c.innerHTML='<p class="done-msg">טיוטה: כאן ייפתח היומן לבחירת שעה.</p>';
     else if(tok)picker(c,tok);
     else iframeFallback(c);
-    if(!noScroll){done.focus({preventScroll:true});box.scrollIntoView({block:'start',behavior:'smooth'})}
+    if(!noScroll){done.focus({preventScroll:true});requestAnimationFrame(function(){requestAnimationFrame(function(){var y=box.getBoundingClientRect().top+(window.pageYOffset||0)-16;window.scrollTo(0,Math.max(0,y))})})}
   }
   /* כבר השאיר פרטים בדפדפן הזה? ישר לבחירת שעה */
   var seen=load(LS);if(seen&&!C.preview)showCal(seen.tok,load(LSB)?'':'כבר השארת פרטים - נשאר רק לבחור שעה.',true);

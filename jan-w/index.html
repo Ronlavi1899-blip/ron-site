@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="he" data-build="1798721040">
+<html dir="rtl" lang="he" data-build="1798721358">
 <head>
 <script>/* לא להיתקע על גרסה ישנה מהמטמון (GitHub Pages שומר 10 דקות): אם יש גרסה חדשה - טוענים אותה */(function(){try{var B=document.documentElement.getAttribute('data-build');if(!window.fetch||!window.URL)return;fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/data-build="(\d+)"/);if(!m||m[1]===B)return;var u=new URL(location.href);if(u.searchParams.get('b')===m[1])return;u.searchParams.set('b',m[1]);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
@@ -517,15 +517,21 @@ fbq('init',SICHA.pixel);fbq('track','PageView');}
 /* מדידה (31.12): כל אירוע פעם אחת לביקור. פיקסל מותאם + מונה אנונימי בשרת (/api/ev), שנשלח כשהדף נסגר או עובר לרקע.
    מזהה הביקור אקראי ולא נשמר בדפדפן. בלי פרטי ליד. */
 (function(){var S=window.SICHA,seen={},q=[],vid=Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-4),off=S.local||S.preview;
+  /* זמן שהייה = זמן שהדף היה גלוי, בשניות. מכשיר, שעת כניסה (שעון ישראל) ומודעה מהכתובת, בלי שום מזהה */
+  var vis=0,since=document.visibilityState==='hidden'?null:Date.now(),lastD=-1,sp=new URLSearchParams(location.search),
+      ad=(sp.get('utm_content')||sp.get('utm_campaign')||sp.get('ad')||(sp.get('fbclid')?'fb':'')).replace(/[^\w\u0590-\u05FF .-]/g,'').slice(0,40),
+      dev=(matchMedia('(pointer:coarse)').matches||/Mobi|Android|iPhone/i.test(navigator.userAgent))?'m':'d',
+      hr=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',hour:'2-digit',hourCycle:'h23'}).format(new Date());
+  function secs(){return Math.round((vis+(since?Date.now()-since:0))/1000)}
   S.ev=function(k,px,params){if(seen[k])return;seen[k]=1;q.push(k);
     if(px&&window.fbq&&!off){params=params||{};params.page=S.page;fbq(px==='Schedule'?'track':'trackCustom',px,params)}
     if(k==='sched'||k==='lead')flush()};
-  function flush(){if(off||!q.length)return;var all=Object.keys(seen),u=String(S.api||'').replace(/\/lead$/,'')+'/ev',body=JSON.stringify({p:S.page,v:vid,e:all});q=[];
+  function flush(){var dd=secs();if(off||(!q.length&&dd===lastD))return;lastD=dd;var all=Object.keys(seen),u=String(S.api||'').replace(/\/lead$/,'')+'/ev',body=JSON.stringify({p:S.page,v:vid,e:all,d:dd,dev:dev,h:hr,ad:ad});q=[];
     try{if(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([body],{type:'text/plain'})))return}catch(_){}
     try{fetch(u,{method:'POST',body:body,keepalive:true,mode:'cors',headers:{'Content-Type':'text/plain'}})}catch(_){}}
   S.flush=flush;
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
-  window.addEventListener('pagehide',flush);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){if(since){vis+=Date.now()-since;since=null}flush()}else if(!since)since=Date.now()});
+  window.addEventListener('pagehide',function(){if(since){vis+=Date.now()-since;since=null}flush()});
   S.ev('pv');
   setTimeout(function(){S.ev('t10','Engaged10s')},10000);
   setTimeout(function(){S.ev('t30','Engaged30s')},30000);
